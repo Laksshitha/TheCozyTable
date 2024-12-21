@@ -1,0 +1,58 @@
+{
+  "reservations": [
+    {
+      "id": "e00b",
+      "name": "dgjdh",
+      "numberOfPeople": 2,
+      "email": "kartik@gmail.com",
+      "phone": "1234567890",
+      "reservationDate": "2004-02-22",
+      "reservationTime": "17:02"
+    },
+    {
+      "id": "ad70",
+      "name": "niaaa",
+      "numberOfPeople": 5,
+      "email": "fhgfjik@gmail.com",
+      "phone": "123456789778",
+      "reservationDate": "2024-12-20",
+      "reservationTime": "23:08"
+    },
+    {
+      "id": "4f29",
+      "name": "abc",
+      "numberOfPeople": 1,
+      "email": "akjfse/ile;kenf",
+      "phone": "29428735469",
+      "reservationDate": "2024-12-21",
+      "reservationTime": "00:13"
+    },
+    {
+      "id": "ec52",
+      "name": "abc",
+      "numberOfPeople": 1,
+      "email": "akjfse/ile;kenf",
+      "phone": "29428735469",
+      "reservationDate": "2024-12-21",
+      "reservationTime": "00:13"
+    },
+    {
+      "id": "0571",
+      "name": "Prakhar Verma",
+      "numberOfPeople": 10,
+      "email": "niyazstudy08@gmail.com",
+      "phone": "76382904732",
+      "reservationDate": "2024-12-22",
+      "reservationTime": "14:44"
+    },
+    {
+      "id": "7579",
+      "name": "Prakhar Verma",
+      "numberOfPeople": 10,
+      "email": "niyazstudy08@gmail.com",
+      "phone": "76382904732",
+      "reservationDate": "2024-12-22",
+      "reservationTime": "14:44"
+    }
+  ]
+}
