@@ -1,13 +1,15 @@
+import { HttpClientModule } from '@angular/common/http'; // Import here
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { ReservationComponent } from './reservations/components/reservation/reservation.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [CommonModule, ReservationComponent, HttpClientModule], // Add HttpClientModule here
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
-  title = 'AngularProject';
+  title = 'My Angular App';
 }
