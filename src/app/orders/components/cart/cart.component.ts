@@ -24,7 +24,7 @@ export class CartComponent implements OnInit, OnDestroy {
   constructor(private cartService: CartService, private router: Router) {}
 
   redirectToPayment() {
-    this.router.navigate(['/order-summary']);
+    this.router.navigate(['/order']);
   }
 
   ngOnDestroy(): void {
@@ -83,7 +83,7 @@ export class CartComponent implements OnInit, OnDestroy {
       // Clear cart.json after saving
       this.cartService.clearCart().subscribe(() => {
         // Navigate to Order Summary page
-        this.router.navigate(['/order-summary']);
+        this.router.navigate(['/order']);
       });
     });
     this.redirectToPayment();
