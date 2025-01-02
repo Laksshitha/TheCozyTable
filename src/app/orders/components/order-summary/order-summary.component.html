@@ -10,12 +10,12 @@
     <div class="payment-container">
         <h1>Order Summary</h1>
         <div class="order-details">
-          <p>Items ({{ itemCount }}): <span>Rs {{ totalItemsCost }}</span></p>
-          <p>Shipping and handling: <span>Rs {{ shippingCost }}</span></p>
-          <p>Before tax: <span>Rs {{ totalItemsCost + shippingCost }}</span></p>
-          <p>Tax Collected: <span>Rs {{ taxCollected  | number:'1.2-2' }}</span></p>
+          <p>Items (4): <span>Rs 2,848</span></p>
+          <p>Shipping and handling: <span>Rs 106</span></p>
+          <p>Before tax: <span>Rs 2,954</span></p>
+          <p>Tax Collected: <span>Rs 531.72</span></p>
           <hr />
-          <p class="total">Order Total: <span>Rs {{ (totalItemsCost + shippingCost + taxCollected) | number:'1.2-2' }}</span></p>
+          <p class="total">Order Total: <span>Rs 3,485.72</span></p>
         </div>
         <p class="terms">
           By placing your order, you agree to our company 
