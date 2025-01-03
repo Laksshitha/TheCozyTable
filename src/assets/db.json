@@ -1,4 +1,62 @@
 {
+
+  "reservations": [
+    {
+      "id": "e00b",
+      "name": "dgjdh",
+      "numberOfPeople": 2,
+      "email": "kartik@gmail.com",
+      "phone": "1234567890",
+      "reservationDate": "2004-02-22",
+      "reservationTime": "17:02"
+    },
+    {
+      "id": "ad70",
+      "name": "niaaa",
+      "numberOfPeople": 5,
+      "email": "fhgfjik@gmail.com",
+      "phone": "123456789778",
+      "reservationDate": "2024-12-20",
+      "reservationTime": "23:08"
+    },
+    {
+      "id": "4f29",
+      "name": "abc",
+      "numberOfPeople": 1,
+      "email": "akjfse/ile;kenf",
+      "phone": "29428735469",
+      "reservationDate": "2024-12-21",
+      "reservationTime": "00:13"
+    },
+    {
+      "id": "ec52",
+      "name": "abc",
+      "numberOfPeople": 1,
+      "email": "akjfse/ile;kenf",
+      "phone": "29428735469",
+      "reservationDate": "2024-12-21",
+      "reservationTime": "00:13"
+    },
+    {
+      "id": "0571",
+      "name": "Prakhar Verma",
+      "numberOfPeople": 10,
+      "email": "niyazstudy08@gmail.com",
+      "phone": "76382904732",
+      "reservationDate": "2024-12-22",
+      "reservationTime": "14:44"
+    },
+    {
+      "id": "7579",
+      "name": "Prakhar Verma",
+      "numberOfPeople": 10,
+      "email": "niyazstudy08@gmail.com",
+      "phone": "76382904732",
+      "reservationDate": "2024-12-22",
+      "reservationTime": "14:44"
+    }
+    ],
+    
   "CartItems": [
     {
       "id": "0",
@@ -11,8 +69,8 @@
       "id": "1",
       "name": "Combo Plate",
       "quantity": 1,
-      "price": 150,
-      "image": "https://s3-alpha-sig.figma.com/img/a646/ff71/8760850495f2055df3205287002c688d?Expires=1736726400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=FTe9WK~LxGBizRjS~7~SRYiEwTLkP7MFs8gWk28-3S2HcqJDOs8lL7JmaTaVp1impuIXJELO3DqaewzvfRPUBLd9GlI4HXOut2~eSOISdpjtwu0XpcBwERh7uY2Gq4-rzmR6GC3InFhJqXRKCf4P7kioqnU8Zk7Bzp3Sv35LZX-oon9zcfxkNXQoejMKlo2kdqnrDupHl3IOj5osgYNXKRunmwSB5bIX-Gm1t-sBdVRurUpSE6BuC0DhThS0EyBAIagY4gn26lGAarlOVyeS0QRKQCKC3t-90rYTPtIYQnQ-e7DgznS~G7KUwQRiw~1Rz6DGBGIVcu12~UCJsJl0wA__"
+      "price": 200,
+      "image": "https://s3-alpha-sig.figma.com/img/8996/dde9/a211a003d60b2597e2fff5076f6510d9?Expires=1736121600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=pjpeDN5EENl~FlNnY4HH-JpvG9SkqG9hTk1RS4n9X52qUY9tA~UmhTBkPcw-9~a5e23FWlut6cMcarBEskw4xKNYe-hD0FYerJPDX4OkK2lXq1Qg9YvT8nGDHZ98ulTmWHa7mOodSswxuDwZN1H6JuaWM~JPQhqCNHZ~XEg7OufJAQK~V8Jo9oGBmlG7tGHMo-eJx-gZxaCirFtkUOmRr7vz3lDWLXypCseunnXY3mb7xwFiM~BmIZMm6rae9MoN~T7CvctvWmOYBEXe9dtWuEb-J00chww9aY-U0D8OI-JerDBUTJ8A8LfUUz0o9WlGT3tfd-rnkmCVwt2P-Ccisg__"
     },
     {
       "id": "2",
@@ -29,33 +87,26 @@
       "image": "https://s3-alpha-sig.figma.com/img/16dc/d5f7/cfd15b1fe8eeebd05a8d0cbc31fc8c2f?Expires=1736121600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=bspdCDUu4qwOF5YtW5FC7UcE9qvb80qClfkjl8dUquycVxNLGp-wqY9m~uSjAUTeaerOuHkGWNqRWaY3prbTZ4Rt-O1yy8btklWw7BSrdcKc8tchJyMoHp5Lw5IkAaYHA768PNG3Exg9tZ~cVNsjNNfIYxbYC7ix~AlmUv1Rl~vpAY89yH49shyBQ2CktLdUi1x9OG4Ay-RipY5YhoADeFWQWc5f1X4EI3Vy5riDvuky7GMypanDMRSNMIx07jKdNbeGJvwZo67UtHoGYOetu4t-BmkUoldcYQuCFVPbMn9G7SbdvJZ5ib5tE4kpYtemb-atG3lGv3Xq7fokoH-ang__"
     }
   ],
+  
   "orderSummary": [
     {
-      "id": "3b64",
+      "orderId": "12345",
       "items": [
         {
-          "menuId": "0",
+          "itemId": "Item1",
+          "menuId": "menu1",
           "quantity": 2,
-          "price": 100
+          "price": 200
         },
         {
-          "menuId": "1",
-          "quantity": 1,
-          "price": 150
-        },
-        {
-          "menuId": "2",
+          "itemId": "Item2",
+          "menuId": "menu2",
           "quantity": 1,
           "price": 100
-        },
-        {
-          "menuId": "3",
-          "quantity": 1,
-          "price": 150
         }
       ],
-      "total": 600,
-      "orderDate": "2025-01-02"
+      "TotalAmount": 300,
+      "orderDate": "2024-12-28"
     }
   ]
 }
