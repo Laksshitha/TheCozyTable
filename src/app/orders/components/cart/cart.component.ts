@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
@@ -21,7 +21,7 @@ export class CartComponent implements OnInit, OnDestroy {
   cartItems: CartItem[] = [];
   total: number = 0;
 
-  constructor(private cartService: CartService, private router: Router) {}
+  constructor(@Inject(CartService) private cartService: CartService, private router: Router) {}
 
   redirectToPayment() {
     this.router.navigate(['/order']);
@@ -58,19 +58,16 @@ export class CartComponent implements OnInit, OnDestroy {
     );
   }
 
-  generateOrderId(): string {
-    return Math.floor(100000 + Math.random() * 900000).toString(); // Random 6-digit number
-  }
   getCurrentDate(): string {
     const today = new Date();
     return today.toISOString().split('T')[0];
   }
+  
 
   placeOrder() {
     const orderSummary = {
-      orderId: this.generateOrderId(),
       items: this.cartItems.map((item) => ({
-        id: item.id,
+        menuId: item.id,
         quantity: item.quantity,
         price: item.price,
       })),
@@ -80,10 +77,10 @@ export class CartComponent implements OnInit, OnDestroy {
 
     // Save formatted order summary to order-summary.json
     this.cartService.saveOrderSummary(orderSummary).subscribe(() => {
-      // Clear cart.json after saving
+      // Clear cart.json after saving the order summary
       this.cartService.clearCart().subscribe(() => {
         // Navigate to Order Summary page
-        this.router.navigate(['/order']);
+        this.router.navigate(['/order-summary']);
       });
     });
     this.redirectToPayment();
