@@ -13,7 +13,7 @@ import { CartItem } from '../models/cart.model';
 export class CartService {
   private cart: CartItem[] = [];
   private apiUrl = 'http://localhost:3000/CartItems';
-  private orderSummaryUrl = 'http://localhost:3000/order-summary';
+  private orderSummaryUrl = 'http://localhost:3000/orderSummary';
   private cartSubject = new BehaviorSubject<CartItem[]>([]);
 
   constructor(private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object) {
@@ -68,5 +68,11 @@ export class CartService {
   clearCart(): Observable<any> {
     return this.http.delete(this.apiUrl);
   }
+
+  clearOrderSummary(): Observable<any> {
+    const url = 'http://localhost:3000/orderSummary'; // Replace with your endpoint
+    return this.http.put(url, []); // Replace the contents with an empty array
+  }
+  
 
 }
