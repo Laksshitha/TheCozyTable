@@ -188,5 +188,84 @@
       "TotalAmount": 300,
       "orderDate": "2024-12-28"
     }
+  ],
+  "users": [
+    {
+      "id": "2adf",
+      "name": "Wasil Khan",
+      "email": "khanmohammadwasil@gmail.com",
+      "phone": "7723936267",
+      "password": "",
+      "address": "Jaipur",
+      "feedback": "Good food",
+      "rating": 4,
+      "replies": [
+        {
+          "message": "Thanks!!!",
+          "timestamp": "1/2/2025, 3:06:47 PM"
+        },
+        {
+          "message": "Thanks!!",
+          "timestamp": "1/2/2025, 7:16:43 PM"
+        }
+      ]
+    },
+    {
+      "id": "8aeb",
+      "name": "Wasil Khan",
+      "email": "mohdwasilk@gmail.com",
+      "phone": "2345678901",
+      "password": "",
+      "address": "Pune",
+      "feedback": "Nice food!!!",
+      "rating": 4,
+      "replies": [
+        {
+          "message": "nice",
+          "timestamp": "1/2/2025, 3:06:04 PM"
+        },
+        {
+          "message": "Thanks!!!",
+          "timestamp": "1/2/2025, 3:07:09 PM"
+        }
+      ],
+      "showReplies": false
+    },
+    {
+      "id": "d35e",
+      "name": "Wasil",
+      "email": "mw@gmail.com",
+      "phone": "1234567890",
+      "password": "",
+      "address": "Maharashtra",
+      "feedback": "Superb!!!",
+      "rating": 5,
+      "replies": [
+        {
+          "message": "Thanks!!!!!",
+          "timestamp": "1/2/2025, 3:08:17 PM"
+        },
+        {
+          "message": "Welcome!!!!",
+          "timestamp": "1/2/2025, 3:08:36 PM"
+        }
+      ]
+    },
+    {
+      "id": "5332",
+      "name": "John",
+      "email": "John123@gmail.com",
+      "phone": "1234567890",
+      "password": "",
+      "address": "Pune",
+      "feedback": "Delicious!!!",
+      "rating": 3,
+      "replies": [
+        {
+          "message": "Thanks!!!!!",
+          "timestamp": "1/2/2025, 3:10:38 PM"
+        }
+      ]
+    }
   ]
 }
