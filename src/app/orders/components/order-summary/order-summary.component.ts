@@ -19,7 +19,6 @@ export class OrderSummaryComponent {
   totalItemsCost: number = 0;
   shippingCost: number = 100; // Example static shipping cost
   taxCollected: number = 0;
-  cartService: any;
 
   constructor( private router: Router, private http: HttpClient) {
   }
@@ -28,7 +27,6 @@ export class OrderSummaryComponent {
   }
   handlePlaceOrder() {
     alert("Order placed")
-    this.cartService.clearCart();
   }
   redirectToCart() {
     this.router.navigate(['/cart']);
