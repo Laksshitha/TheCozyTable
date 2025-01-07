@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit/Delete Menu</title>
+  <link rel="stylesheet" href="menu-list.component.css">
+</head>
+<body class="day">
+
+  <!-- Decorative Bubbles -->
+  <div class="bubble" style="top: 20%; left: 15%; width: 50px; height: 50px;"></div>
+  <div class="bubble" style="top: 50%; left: 30%; width: 30px; height: 30px;"></div>
+  <div class="bubble" style="top: 80%; left: 70%; width: 40px; height: 40px;"></div>
+  <div class="bubble" style="top: 30%; left: 90%; width: 20px; height: 20px;"></div>
+  <div class="bubble" style="top: 70%; left: 10%; width: 60px; height: 60px;"></div>
+   
+  <!-- Navigation Buttons -->
+  <button class="back-btn" (click)="goBack()">🔙</button>
+  <button (click)="toggleMode()" class="toggle-button">
+    {{ isNightMode ? '☀️' : '🌙' }}
+  </button>
+  
+  <!-- Table Container -->
+  <div class="table-container">
+    <h2>Menu Management</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price (₹)</th>
+          <th>Availability</th>
+          <th>Description</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let menu of menuItems">
+          <!-- Item ID -->
+          <td>{{ menu.id }}</td>
+
+          <!-- Editable Name -->
+          <td *ngIf="editingMenuId !== menu.id">{{ menu.name }}</td>
+          <td *ngIf="editingMenuId === menu.id">
+            <input [(ngModel)]="tempMenuData.name" placeholder="Enter new name" />
+          </td>
+
+          <!-- Editable Category -->
+          <td *ngIf="editingMenuId !== menu.id">{{ menu.category }}</td>
+          <td *ngIf="editingMenuId === menu.id">
+            <input [(ngModel)]="tempMenuData.category" placeholder="Enter new category" />
+          </td>
+
+          <!-- Editable Price -->
+          <td *ngIf="editingMenuId !== menu.id">{{ menu.price }}</td>
+          <td *ngIf="editingMenuId === menu.id">
+            <input [(ngModel)]="tempMenuData.price" type="number" placeholder="Enter new price" />
+          </td>
+
+          <!-- Editable Availability -->
+          <td *ngIf="editingMenuId !== menu.id">
+            {{ menu.availability ? 'Available' : 'Not Available' }}
+          </td>
+          <td *ngIf="editingMenuId === menu.id">
+            <input [(ngModel)]="tempMenuData.availability" type="checkbox" /> Available
+          </td>
+
+          <!-- Editable Description -->
+          <td *ngIf="editingMenuId !== menu.id">{{ menu.description }}</td>
+          <td *ngIf="editingMenuId === menu.id">
+            <input [(ngModel)]="tempMenuData.description" placeholder="Enter description" />
+          </td>
+
+          <!-- Editable Image -->
+          <td *ngIf="editingMenuId !== menu.id">
+            <img [src]="menu.image" alt="Menu Image" class="menu-image" />
+          </td>
+          <td *ngIf="editingMenuId === menu.id">
+            <input [(ngModel)]="tempMenuData.image" placeholder="Enter image URL" />
+          </td>
+
+          <!-- Actions -->
+          <td class="actions">
+            <button *ngIf="editingMenuId === menu.id" (click)="saveMenuItem()" class="save-button">Save</button>
+            <button *ngIf="editingMenuId === menu.id" (click)="cancelEdit()" class="cancel-button">Cancel</button>
+            <button *ngIf="editingMenuId !== menu.id" (click)="editMenuItem(menu)" class="edit-button">Edit</button>
+            <button *ngIf="editingMenuId !== menu.id" (click)="deleteMenuItem(menu.id)" class="delete-button">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

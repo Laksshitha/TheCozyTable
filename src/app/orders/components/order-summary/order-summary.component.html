@@ -1,0 +1,27 @@
+<div class="payment-page-container">
+    <div class="header-container">
+        <div class="back-to-Cart" (click)="redirectToCart()">
+            <span>< Back to Cart</span>
+        </div>
+        <div class="restaurant-logo">
+            <img src="assets/images/cozy-table.png" alt="Cozy Table Logo" />
+        </div>
+    </div>
+    <div class="payment-container">
+        <h1>Order Summary</h1>
+        <div class="order-details">
+          <p>Items ({{ itemCount }}): <span>Rs {{ totalItemsCost }}</span></p>
+          <p>Shipping and handling: <span>Rs {{ shippingCost }}</span></p>
+          <p>Before tax: <span>Rs {{ totalItemsCost + shippingCost }}</span></p>
+          <p>Tax Collected: <span>Rs {{ taxCollected  | number:'1.2-2' }}</span></p>
+          <hr />
+          <p class="total">Order Total: <span>Rs {{ (totalItemsCost + shippingCost + taxCollected) | number:'1.2-2' }}</span></p>
+        </div>
+        <p class="terms">
+          By placing your order, you agree to our company 
+          <a href="#">Privacy policy</a> and 
+          <a href="#">Conditions of use</a>.
+        </p>
+        <button class="place-order-button" (click)="handlePlaceOrder()">Place Order</button>
+    </div>
+</div>
