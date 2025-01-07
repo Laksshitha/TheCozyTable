@@ -20,13 +20,14 @@ export class OrderSummaryComponent {
   shippingCost: number = 100; // Example static shipping cost
   taxCollected: number = 0;
 
-  constructor( private router: Router, private http: HttpClient) {
+  constructor(private cartService: CartService, private router: Router, private http: HttpClient) {
   }
   ngOnInit(): void {
     this.fetchOrderSummary();
   }
   handlePlaceOrder() {
     alert("Order placed")
+    this.cartService.clearCart();
   }
   redirectToCart() {
     this.router.navigate(['/cart']);

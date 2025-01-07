@@ -1,5 +1,5 @@
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, throwError } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { CartItem } from '../models/cart.model';
@@ -16,7 +16,7 @@ export class CartService {
   private orderSummaryUrl = 'http://localhost:3000/orderSummary';
   private cartSubject = new BehaviorSubject<CartItem[]>([]);
 
-  constructor(private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(private http: HttpClient) {
     this.loadCart();
   }
 
@@ -64,15 +64,19 @@ export class CartService {
     return this.http.post(this.orderSummaryUrl, data);
   }
 
-  // Clear cart.json
-  clearCart(): Observable<any> {
-    return this.http.delete(this.apiUrl);
-  }
 
-  clearOrderSummary(): Observable<any> {
-    const url = 'http://localhost:3000/orderSummary'; // Replace with your endpoint
-    return this.http.put(url, []); // Replace the contents with an empty array
-  }
-  
+  clearCart(): void {
+    this.http.get(`${this.apiUrl}`).subscribe(
+      (response: any) => {
+        response.forEach((item: any) => {
+          this.http.delete(`${this.apiUrl}/${item.id}`).subscribe(
+            () => console.log(`Item ${item.id} deleted`),
+            (error) => console.error(`Error deleting item ${item.id}:`, error)
+          );
+        });
+      },
+      (error) => console.error('Error getting cart items:', error)
+    );
+  } 
 
 }
