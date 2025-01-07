@@ -1,0 +1,37 @@
+{
+  "reservations": [
+    {
+      "id": "8490",
+      "name": "Sathya",
+      "email": "sathya@gmail.com",
+      "date": "2025-01-07",
+      "time": "22:41",
+      "phone": "124356677",
+      "requests": "birthday ",
+      "tableType": "Premium",
+      "guests": 2
+    },
+    {
+      "id": "3524",
+      "name": "Mansi",
+      "email": "kartik@gmail.com",
+      "date": "2025-01-07",
+      "time": "17:34",
+      "phone": "76382904732",
+      "requests": "",
+      "tableType": "VIP",
+      "guests": 5
+    },
+    {
+      "id": "3bda",
+      "name": "Gayatri",
+      "email": "test3@gmail.com",
+      "date": "2025-01-21",
+      "time": "16:53",
+      "phone": "986500321",
+      "requests": "",
+      "tableType": "VIP",
+      "guests": 2
+    }
+  ]
+}
