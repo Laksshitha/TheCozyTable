@@ -80,10 +80,11 @@ export class CartComponent implements OnInit, OnDestroy {
       // Clear cart.json after saving the order summary
       // this.cartService.clearCart();
       
-      this.cartService.clearCart().subscribe(() => {
+      this.cartService.clearCart();
+      //.subscribe(() => {
         // Navigate to Order Summary page
         this.router.navigate(['/order-summary']);
-      });
+     // });
 
     });
     this.redirectToPayment();
