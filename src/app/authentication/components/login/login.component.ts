@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
   }
   login() {
     debugger;
-    this.http.get<any>("http://localhost:3000/Signup-user")
+    this.http.get<any>("http://localhost:3000/users")
     .subscribe(res => {
       const user = res.find((a:any)=>{
         return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password

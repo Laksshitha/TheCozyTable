@@ -24,7 +24,7 @@ export class SignupComponent implements OnInit {
     });
   }
   onSubmit(){
-    this.http.post('http://localhost:3000/Signup-user',this.signupForm.value)
+    this.http.post('http://localhost:3000/users',this.signupForm.value)
     .subscribe((res)=>{
       alert('Signup Successfull');
       this.signupForm.reset();
