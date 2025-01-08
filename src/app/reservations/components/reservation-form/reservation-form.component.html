@@ -1,0 +1,120 @@
+
+<div class="reservation-form">
+<h2>{{ isEditMode ? 'Edit' : 'Add' }} Reservation</h2>
+<form #reservationForm="ngForm" (ngSubmit)="onSubmit()">
+ <img
+   src="https://images.fillout.com/orgid-86/flowpublicid-2KCfUFYAt1us/widgetid-86kVL7c3q9wAgEeF8X6Yjj/fyU1A6Jp8wtjKMdpueAw6C/pexels-photo-3434523.jpeg?a=pDib3eGNphs4dLtmTBXbuh"
+   alt="Food Image" class="hero-image" />
+
+ <div class="form-group">
+   <label for="name">Name:</label>
+   <input 
+     type="text" 
+     id="name" 
+     [(ngModel)]="reservation.name" 
+     name="name" 
+     #name="ngModel" 
+     required 
+     pattern="^[A-Za-z ]+$">
+   <div *ngIf="name.invalid && name.touched" class="error-text">
+     Name can only contain alphabets and spaces.
+   </div>
+ </div>
+
+ <div class="form-group">
+<label for="email">Email:</label>
+<input 
+ type="email" 
+ id="email" 
+ [(ngModel)]="reservation.email" 
+ name="email" 
+ #email="ngModel" 
+ required 
+ pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$">
+<small *ngIf="email.touched && email.invalid" class="error-text">
+ <span *ngIf="email.errors?.['required']">Email is required.</span>
+ <span *ngIf="email.errors?.['pattern']">Please enter a valid email address.</span>
+</small>
+</div>
+
+<div class="form-group">
+    <label for="phone">Phone: </label>
+    <input
+      type="tel"
+      id="phone"
+      [(ngModel)]="reservation.phone"
+      name="phone"
+      required
+      pattern="^[0-9]+$"
+      #phone="ngModel"
+      class="input"
+    />
+    <div class="error" *ngIf="phone.invalid && phone.touched">
+      Phone number must contain only numbers.
+    </div>
+  </div>
+
+
+ <div class="form-group">
+   <label for="date">Date:</label>
+   <input 
+     type="date" 
+     id="date" 
+     [(ngModel)]="reservation.date" 
+     name="date" 
+     #date="ngModel" 
+     required>
+ </div>
+
+ <div class="form-group">
+   <label for="time">Time:</label>
+   <input 
+     type="time" 
+     id="time" 
+     [(ngModel)]="reservation.time" 
+     name="time" 
+     #time="ngModel" 
+     required>
+ </div>
+
+ <div class="form-group">
+   <label for="guests">Number of Guests:</label>
+   <input 
+     type="number" 
+     id="guests" 
+     [(ngModel)]="reservation.guests" 
+     name="guests" 
+     #guests="ngModel" 
+     required 
+     min="1" 
+     max="20">
+   <div *ngIf="guests.invalid && guests.touched" class="error-text">
+     Guests should be between 1 and 20.
+   </div>
+ </div>
+
+ <div class="form-group">
+    <label for="table-type">Table Type </label>
+    <select id="table-type" [(ngModel)]="reservation.tableType" name="tableType" required class="input">
+      <option value="VIP">VIP</option>
+      <option value="Premium">Premium</option>
+      <option value="Economic">Economic</option>
+    </select>
+  </div>
+
+  
+    <!-- Special Requests Field -->
+    <div class="form-group">
+        <label for="requests">Special Requests (Optional)</label>
+        <textarea id="requests" [(ngModel)]="reservation.requests" name="requests" class="input" rows="4"></textarea>
+      </div>
+<button 
+   type="submit" 
+   class="submit-button" 
+   [disabled]="reservationForm.invalid">
+   {{ isEditMode ? 'Update' : 'Create' }}
+ </button>
+ <button type="button" class="cancel-button" (click)="cancel()">Cancel</button>
+</form>
+</div>
+

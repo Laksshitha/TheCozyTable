@@ -1,13 +1,17 @@
+import { HttpClientModule } from '@angular/common/http'; // Import here
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';import { RouterOutlet } from '@angular/router';
+import { CartComponent } from './orders/components/cart/cart.component';
+import { OrderSummaryComponent } from './orders/components/order-summary/order-summary.component';
 
+// added and maintained by springboard mentor
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, CommonModule, HttpClientModule, CartComponent, OrderSummaryComponent], // Add HttpClientModule here
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
-  title = 'AngularProject';
+  title = 'My Angular App';
 }
