@@ -1,10 +1,13 @@
+import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import {FormGroup,FormBuilder} from '@angular/forms';
+import {FormGroup,FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { Route, Router } from '@angular/router';
 
 @Component({
   selector: 'app-signup',
+ standalone: true,
+  imports: [FormsModule, CommonModule,ReactiveFormsModule],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.css'
 })

@@ -271,83 +271,62 @@
       "orderDate": "2025-01-07"
     }
   ],
-  "users": [
+  "Signup-user": [
     {
-      "id": "2adf",
-      "name": "Wasil Khan",
-      "email": "khanmohammadwasil@gmail.com",
-      "phone": "7723936267",
-      "password": "",
-      "address": "Jaipur",
-      "feedback": "Good food",
-      "rating": 4,
-      "replies": [
-        {
-          "message": "Thanks!!!",
-          "timestamp": "1/2/2025, 3:06:47 PM"
-        },
-        {
-          "message": "Thanks!!",
-          "timestamp": "1/2/2025, 7:16:43 PM"
-        }
-      ]
+      "id": "1",
+      "FullName": "John Doe",
+      "MobileNumber": 1234567890,
+      "EmailAddress": "xyz@email.com",
+      "Password": "123456",
+      "Role":"Admin"
     },
     {
-      "id": "8aeb",
-      "name": "Wasil Khan",
-      "email": "mohdwasilk@gmail.com",
-      "phone": "2345678901",
-      "password": "",
-      "address": "Pune",
-      "feedback": "Nice food!!!",
-      "rating": 4,
-      "replies": [
-        {
-          "message": "nice",
-          "timestamp": "1/2/2025, 3:06:04 PM"
-        },
-        {
-          "message": "Thanks!!!",
-          "timestamp": "1/2/2025, 3:07:09 PM"
-        }
-      ],
-      "showReplies": false
+      "id": "3779",
+      "FullName": "rock",
+      "MobileNumber": 22222222222,
+      "EmailAddress": "xyz@gmail.com",
+      "Password": "22222",
+      "Role":"Customer"
     },
     {
-      "id": "d35e",
-      "name": "Wasil",
-      "email": "mw@gmail.com",
-      "phone": "1234567890",
-      "password": "",
-      "address": "Maharashtra",
-      "feedback": "Superb!!!",
-      "rating": 5,
-      "replies": [
-        {
-          "message": "Thanks!!!!!",
-          "timestamp": "1/2/2025, 3:08:17 PM"
-        },
-        {
-          "message": "Welcome!!!!",
-          "timestamp": "1/2/2025, 3:08:36 PM"
-        }
-      ]
+      "id": "44a9",
+      "FullName": "Sumit ",
+      "MobileNumber": 7878787878,
+      "EmailAddress": "sumit@gmail.com",
+      "Password": "121212",
+      "Role":"Customer"
     },
     {
-      "id": "5332",
-      "name": "John",
-      "email": "John123@gmail.com",
-      "phone": "1234567890",
-      "password": "",
-      "address": "Pune",
-      "feedback": "Delicious!!!",
-      "rating": 3,
-      "replies": [
-        {
-          "message": "Thanks!!!!!",
-          "timestamp": "1/2/2025, 3:10:38 PM"
-        }
-      ]
+      "id": "bf73",
+      "FullName": "ram",
+      "MobileNumber": 8676545554,
+      "EmailAddress": "ram@gmail.com",
+      "Password": "343434",
+      "Role":"Customer"
+    },
+    {
+      "id": "9510",
+      "FullName": "riya",
+      "MobileNumber": 45454545,
+      "EmailAddress": "riya@gmail.com",
+      "Password": "riya!11",
+      "Role":"Customer"
+    },
+    {
+      "id": "7cf0",
+      "FullName": "sam",
+      "MobileNumber": 456784385,
+      "EmailAddress": "sam@gmail.com",
+      "Password": "3030",
+      "Role":"Customer"
+    },
+    {
+      "id": "fd94",
+      "FullName": "info",
+      "MobileNumber": 850678986,
+      "EmailAddress": "info@gmail.com",
+      "Password": "121212",
+      "Role":"Customer"
     }
   ]
 }
