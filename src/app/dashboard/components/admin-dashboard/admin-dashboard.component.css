@@ -1,0 +1,356 @@
+/* General Styles */
+.body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background: linear-gradient(120deg, #2a3d66, #3b476f); /* Deep navy to soft purple gradient */
+    color: #e5e5e5; /* Light text for contrast */
+    position: relative;
+    /* overflow-x: hidden; Prevent horizontal scrolling */
+}
+
+/* Header Styles */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #527ba7, #6266a5); /* Blue to muted purple gradient */
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 0 0 25px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+}
+/* Shrunk Header Styles */
+.admin-header.shrink {
+    padding: 0.3rem 1rem; /* Further reduced padding */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); /* Softer shadow */
+    border-radius: 0 0 10px 10px; /* Smaller rounded corners */
+    transform: scale(0.85); /* Additional shrinkage */
+    transition: all 0.3s ease; /* Smooth transition */
+  }
+  
+  
+
+.nav-buttons button {
+    background: linear-gradient(135deg, #fbc2eb, #a18cd1); /* Pink to lavender gradient */
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 35px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.nav-buttons button:hover {
+    background: linear-gradient(135deg, #c18dba, #8764a8); /* Darker lavender on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.owner-info-box {
+    position: absolute;
+    top: 80px; /* Adjust based on your layout */
+    right: 20px;
+    background: linear-gradient(135deg, #ffdf77, #fbc2a2); /* Gradient matching your theme */
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    color: #333;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+  }
+  
+.admin-info h1 {
+    margin-right: 1rem;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.owner-info {
+    background: linear-gradient(135deg, #ffdf77, #fbc2a2); /* Golden yellow to pastel peach gradient */
+    border: none;
+    border-radius: 50%;
+    padding: 0.6rem;
+    margin-left: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.owner-info:hover {
+    transform: scale(1.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.owner-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Container Styles */
+.container {
+    margin: 2rem;
+}
+
+/* Income Graphs Styles */
+.income-graphs h2,
+.menu-sales h2 {
+    color: #ffdf77; /* Gold accent for headers */
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.graph-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.graph {
+    background: linear-gradient(135deg, #3f4d85, #6a7db8); /* Deep blue to soft blue-gray */
+    padding: 1rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+}
+
+.graph:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.date-selector {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.date-selector label {
+    font-weight: bold;
+    color: #ffdf77; /* Gold label */
+    margin-right: 0.5rem;
+}
+
+.date-selector input {
+    padding: 0.5rem;
+    border: 2px solid #9cb3d5;
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+.date-selector input:focus {
+    outline: none;
+    border-color: #ffdf77;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Menu Sales Styles */
+.menu-sales {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+}
+
+.bubble-graph {
+    width: 45%;
+    background: linear-gradient(135deg, #3f9d96, #68d3b8); /* Teal to mint green gradient */
+    padding: 1rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    margin-right: 2rem;
+    margin-bottom: 1rem;
+}
+
+.bubble-graph:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.view-selector button {
+    background: linear-gradient(135deg, #ff8c4a, #ff6f32); /* Amber to orange gradient */
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    margin: 0.5rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.view-selector button:hover {
+    background: linear-gradient(135deg, #d75c25, #e06e42); /* Darker amber-orange on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sales-table {
+    width: 50%;
+}
+
+.sales-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sales-table th,
+.sales-table td {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    text-align: left;
+}
+
+.sales-table th {
+    background: linear-gradient(135deg, #4e6c82, #1c2e43); /* Blue-gray to navy gradient */
+    font-weight: bold;
+    color: #e5e5e5;
+}
+
+.bubble {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(143, 146, 170, 0.7);
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: float 10s infinite;
+    z-index: 13;
+  }
+  
+  .bubble:nth-child(odd) {
+    animation-duration: 12s;
+    background-color: rgba(136, 139, 170, 0.7);
+  }
+  
+  @keyframes float {
+    0% {
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      transform: translateY(-100vh) translateX(50px);
+    }
+    100% {
+      transform: translateY(0) translateX(-50px);
+    }
+  }
+
+  .chart-toggle {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .chart-toggle button {
+    background: linear-gradient(to right, #fbc2eb, #a18cd1);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+  }
+  
+  .chart-toggle button:hover {
+    transform: scale(1.05);
+  }
+  
+  .bubble-graph, .pie-chart {
+    text-align: center;
+    margin-top: 1rem;
+  }
+  
+
+  /* Feedback Section */
+.feedback-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #3f4d85, #6a7db8); /* Matching the graph's theme */
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    color: #e5e5e5; /* Light text for readability */
+    text-align: center;
+}
+
+/* Container for the graph */
+.feedback-graph {
+    text-align: center;
+    margin-top: 2rem;
+    max-width: 800px; /* Ensure the graph is not stretched too wide */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Canvas for the graph */
+#feedbackCanvas {
+    width: 100%;
+    height: 400px; /* Adjust height of the canvas as needed */
+    max-width: 600px; /* Limit max width */
+}
+
+/* Footer Styles */
+.admin-footer {
+    background: linear-gradient(135deg, #527ba7, #6266a5); /* Blue to muted purple gradient */
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;  /* Change absolute to relative */
+    width: 96%;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 20px 20px 0 0;
+    margin-top: 3rem;  /* Add spacing to avoid overlap with content */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.footer-links {
+    font-size: 1rem;
+    color: #fbc2eb;
+}
+
+.footer-links a {
+    color: #fbc2eb;
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+.footer-links a:hover {
+    color: #a18cd1;
+}
+
+/* Additional adjustments to content spacing */
+.container {
+    padding-bottom: 5rem; /* Add extra padding at the bottom of the content */
+}
