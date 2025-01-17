@@ -328,5 +328,128 @@
       "Password": "121212",
       "Role":"Customer"
     }
+  ],
+  "feedback": [
+    {
+      "id": "2adf",
+      "uId": "31",
+      "name": "Wasil Khan",
+      "phone": "khanmohammadwasil@gmail.com",
+      "email": "7723936267",
+      "password": "",
+      "address": "Jaipur",
+      "feedback": "Good food",
+      "rating": 4,
+      "replies": [
+        {
+          "message": "Thanks!!!",
+          "timestamp": "1/2/2025, 3:06:47 PM"
+        },
+        {
+          "message": "Nice",
+          "timestamp": "1/15/2025, 9:10:58 PM"
+        }
+      ]
+    },
+    {
+      "id": "8aeb",
+      "uId": "32",
+      "name": "Wasil Khan",
+      "email": "mohdwasilk@gmail.com",
+      "phone": "2345678901",
+      "password": "",
+      "address": "Pune",
+      "feedback": "Nice food!!!",
+      "rating": 4,
+      "replies": [
+        {
+          "message": "nice",
+          "timestamp": "1/2/2025, 3:06:04 PM"
+        },
+        {
+          "message": "Welcome!!!",
+          "timestamp": "1/15/2025, 9:26:03 PM"
+        },
+        {
+          "message": "Welcome!!!!",
+          "timestamp": "1/15/2025, 9:26:25 PM"
+        },
+        {
+          "message": "Well!!!",
+          "timestamp": "1/16/2025, 8:16:25 PM"
+        }
+      ],
+      "showReplies": false
+    },
+    {
+      "id": "d35e",
+      "uId": "33",
+      "name": "Wasil",
+      "email": "mw@gmail.com",
+      "phone": "1234567890",
+      "password": "",
+      "address": "Maharashtra",
+      "feedback": "Superb!!!",
+      "rating": 5,
+      "replies": [
+        {
+          "message": "Thanks!!!!!",
+          "timestamp": "1/2/2025, 3:08:17 PM"
+        }
+      ]
+    },
+    {
+      "id": "5332",
+      "uId": "34",
+      "name": "John",
+      "email": "John123@gmail.com",
+      "phone": "1234567890",
+      "password": "",
+      "address": "Pune",
+      "feedback": "Delicious!!!",
+      "rating": 3,
+      "replies": [
+        {
+          "message": "Thanks!!!!!",
+          "timestamp": "1/2/2025, 3:10:38 PM"
+        }
+      ]
+    },
+    {
+      "id": "7f68",
+      "name": "Sumit",
+      "email": "sumit@gmail.com",
+      "phone": "22222222222",
+      "address": "Pune",
+      "feedback": "Nice",
+      "rating": 4,
+      "uId": "3780",
+      "replies": [
+        {
+          "message": "Thanks!!!",
+          "timestamp": "1/2/2025, 3:06:47 PM"
+        }
+      ]
+    },
+    {
+      "id": "70b3",
+      "name": "sam",
+      "email": "sam@gmail.com",
+      "phone": "456784385",
+      "address": "Pune",
+      "feedback": "Good",
+      "rating": 4,
+      "uId": "7cf0"
+    },
+    {
+      "id": "377c",
+      "name": "riya",
+      "email": "riya@gmail.com",
+      "phone": "45454545",
+      "address": "Mumbai",
+      "feedback": "Good!!",
+      "rating": 4,
+      "uId": "9510"
+    }
   ]
 }

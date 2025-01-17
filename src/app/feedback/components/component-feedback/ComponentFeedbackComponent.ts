@@ -1,10 +1,9 @@
-import { Component } from '@angular/core';
-import { User } from '../../models/user.model'; // Import User model
+import { Component, OnInit } from '@angular/core';
+import { Feedback } from '../../models/user.model'; // Import User model
 import { UserService } from '../../services/user.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { map } from 'rxjs/operators'; // Import map for the RxJS operator
 
 @Component({
   selector: 'app-component-feedback',
@@ -13,13 +12,46 @@ import { map } from 'rxjs/operators'; // Import map for the RxJS operator
   templateUrl: './component-feedback.component.html',
   styleUrls: ['./component-feedback.component.css'],
 })
-export class ComponentFeedbackComponent {
-  user: User = new User(); // Initialize 'user' property
+export class ComponentFeedbackComponent implements OnInit {
+  user: Feedback = new Feedback(); // Initialize 'user' property
   stars = [1, 2, 3, 4, 5]; // Array representing 5 stars
   hoverRatingValue: number = 0; // Temporary hover rating
   event: KeyboardEvent | undefined;
+  feedbackExists: boolean = false; // Flag to track if feedback already exists
 
   constructor(private userService: UserService, private router: Router) {}
+
+  ngOnInit(): void {
+    // Check if the user is logged in and load the user details
+    const userId = localStorage.getItem("userId");
+    if (userId) {
+      this.user.uId = userId;
+      this.userService.getUsers().subscribe((users: any[]) => {
+        const loggedInUser = users.find(user => user.id === userId);
+        if (loggedInUser) {
+          this.user.name = loggedInUser.FullName;
+          this.user.email = loggedInUser.EmailAddress;
+          this.user.phone = loggedInUser.MobileNumber.toString();
+          this.user.address = ''; // You can allow them to fill in their address
+        }
+      });
+
+      // Check if the user has already submitted feedback
+      this.userService.getFeedback().subscribe((feedback: any[]) => {
+        const existingFeedback = feedback.find((f) => f.uId === userId);
+        if (existingFeedback) {
+          this.feedbackExists = true;
+          this.user = existingFeedback; // Load the existing feedback data
+          // Show the alert to the user that they have already submitted feedback
+          alert("You have submitted feedback once, and now you can edit or delete it.");
+          // Redirect to feedback-list page after clicking OK on the alert
+          this.router.navigate(['/feedback-list']);
+        }
+      });
+    } else {
+      this.router.navigate(['/login']); // Redirect if no user is logged in
+    }
+  }
 
   // Method to handle star rating selection
   setRating(value: number): void {
@@ -36,66 +68,33 @@ export class ComponentFeedbackComponent {
     let isValid = true;
 
     // Check if the required fields are filled
-    if (!this.user.name) {
-      alert('Name is required!');
-      isValid = false;
-    }
-    if (!this.user.phone) {
-      alert('Phone number is required!');
-      isValid = false;
-    } else if (!this.isPhoneNumberValid(this.user.phone)) {
-      alert(
-        'Please enter a valid 10-digit phone number! Please do not enter the country code when providing your phone number!'
-      );
-      isValid = false;
-    }
-    if (!this.user.email) {
-      alert('Email is required!');
-      isValid = false;
-    } else if (!this.isEmailValid(this.user.email)) {
-      alert('Please enter a valid email address!');
-      isValid = false;
-    }
-    if (!this.user.rating) {
-      alert('Rating is required!');
-      isValid = false;
-    }
     if (!this.user.address) {
       alert('Address is required!');
       isValid = false;
     }
 
-    // If fields are valid, check if the email already exists
-    if (isValid) {
-      // Check if email exists before submitting
-      this.userService.checkEmailExistence(this.user.email).subscribe({
-        next: (emailExists) => {
-          if (emailExists) {
-            alert('This email is already in use!');
-          } else {
-            // Submit the form if email doesn't exist
-            this.userService.registerUser(this.user).subscribe({
-              next: () => {
-                alert('User registered successfully!');
-                form.reset();
-                this.router.navigate(['/users']);
-              },
-              error: (err: any) => {
-                console.error('Error registering user:', err);
-                alert('An error occurred while registering the user.');
-              }
-            });
-          }
+    // Skip validation for fields that are already autofilled (name, email, phone)
+    if (!this.user.rating) {
+      alert('Rating is required!');
+      isValid = false;
+    }
+
+    // If fields are valid and feedback doesn't already exist, submit the form
+    if (isValid && !this.feedbackExists) {
+      this.userService.registerUser(this.user).subscribe({
+        next: () => {
+          alert('Feedback submitted successfully!');
+          form.reset();
+          // Redirect to user-list page after successful submission
+          this.router.navigate(['/feedback-list']);
         },
-        error: (err) => {
-          console.error('Error checking email existence:', err);
-          alert('An error occurred while checking the email.');
+        error: (err: any) => {
+          console.error('Error submitting feedback:', err);
+          alert('An error occurred while submitting the feedback.');
         }
       });
     }
   }
-  
-          
 
   // Method to check if the phone number is valid (10 digits)
   isPhoneNumberValid(phone: string): boolean {
@@ -107,12 +106,6 @@ export class ComponentFeedbackComponent {
   isEmailValid(email: string): boolean {
     const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; // Regex for valid email format
     return emailPattern.test(email); // Returns true if valid, false otherwise
-  }
-
-  // Method to check if the name contains only letters and spaces
-  isNameValid(name: string): boolean {
-    const namePattern = /^[A-Za-z\s]+$/; // Regex for only letters and spaces
-    return namePattern.test(name); // Returns true if valid, false otherwise
   }
 
   // Method to prevent invalid characters in the name field
@@ -130,5 +123,4 @@ export class ComponentFeedbackComponent {
       alert('Only letters and spaces are allowed in the name!');
     }
   }
-  
 }
