@@ -1,25 +1,18 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="menu-page.component.css">
-    <title>Food Menu</title>
-</head>
-<body> -->
+
     <div class="header"> 
         <div class="left-buttons">
             <button class="back">🔙</button>
-            <div class="edit">
+            <div class="edit" *ngIf="showAdminButtons">
                 <button (click)="goToAddMenu()">Add Menu</button>
                 <button (click)="goToMenuList()">Manage Menu</button>  
             </div>
         </div>
         <p>Food Menu</p>
         <div class="search-container">
-            <input type="text" placeholder="Search dishes..."(input)="searchMenu($event)" />
+            <input type="text" placeholder="Search dishes..." (input)="searchMenu($event)" />
             <button class="search">🔎</button>
-        </div>    
+        </div> 
+        <button class="cart" (click)="goToCart()">🍽</button>   
     </div>
 
     <div class="main-container">
@@ -51,16 +44,14 @@
     
         <div class="food-items">
             <div class="food-item" *ngFor="let item of filteredMenuItems">
-              <img [src]="item.image" [alt]="item.name">
-              <h2>{{ item.name }}</h2><br>
-              <p>₹{{ item.price }}</p>
-              <div class="actions">
-                <button class="info-icon" type="button" (click)="showDescription(item.description)">ⓘ</button>
-                <button class="add-to-cart" type="button" (click)="addToCart(item)">Add to Cart</button>
-                
-              </div>
+                <img [src]="item.image" [alt]="item.name">
+                <h2>{{ item.name }}</h2><br>
+                <p>₹{{ item.price }}</p>
+                <div class="actions">
+                    <button class="info-icon" type="button" (click)="showDescription(item.description)">ⓘ</button>
+                    <button class="add-to-cart" type="button" (click)="addToCart(item)">Add to Cart</button>
+                </div>
             </div>
         </div>
     </div>
-<!-- </body>
-</html> -->
+
