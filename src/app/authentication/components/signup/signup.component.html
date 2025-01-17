@@ -11,25 +11,37 @@
                     <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
                         <div class="mb-3">
                             <label for="exampleInputPassword1" class="form-label">FullName</label>
-                            <input formControlName="FullName" type="text" class="form-control" id="exampleInputPassword1">
+                            <input formControlName="FullName" type="text" class="form-control" id="fullName" required>
+                            <div *ngIf="fullName?.invalid && fullName?.touched" class="text-danger">
+                              Full Name is required.
+                            </div>
                           </div>
                           <div class="mb-3">
                             <label for="exampleInputPassword2" class="form-label">Mobile Number</label>
-                            <input formControlName="MobileNumber" type="number" class="form-control" id="exampleInputPassword1">
+                            <input formControlName="MobileNumber" type="number" class="form-control" id="mobileNumber" required>
+                            <div *ngIf="mobileNumber?.invalid && mobileNumber?.touched" class="text-danger">
+                                Mobile Number must be exactly 10 digits.
+                            </div>
                           </div>
                         <div class="mb-3">
                           <label for="exampleInputEmail3" class="form-label">Email address</label>
-                          <input formControlName="EmailAddress" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                          <input formControlName="EmailAddress" type="email" class="form-control" id="emailAddress" required>
+                          <div *ngIf="emailAddress?.invalid && emailAddress?.touched" class="text-danger">
+                              Please enter a valid email address.
+                          </div>
                         </div>
                         <div class="mb-3">
                           <label for="exampleInputPassword4" class="form-label">Password</label>
-                          <input formControlName="Password" type="password" class="form-control" id="exampleInputPassword1">
+                          <input formControlName="Password" type="password" class="form-control" d="password" required>
+                          <div *ngIf="password?.invalid && password?.touched" class="text-danger">
+                              Password is required.
+                          </div>
                         </div>
                         <div id="emailHelp" class="form-text">We'll never share your email & Password with anyone else.</div>
                         <br>
                         <button type="submit" class="btn btn-primary">SignUp</button>
                       </form>
-                <a style="color: white; margin-top:10px" routerlink="/login" >Already a User? Click to login!!</a>  
+                <a style="color: white; margin-top:10px" routerLink="/login" >Already a User? Click to login!!</a>  
             </div>
         </div>
     </div>

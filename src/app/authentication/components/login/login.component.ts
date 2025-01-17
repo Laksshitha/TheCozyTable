@@ -2,12 +2,12 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import {FormGroup,FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import { Route, Router } from '@angular/router';
+import { Route, Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, CommonModule, ReactiveFormsModule],
+  imports: [FormsModule, CommonModule, ReactiveFormsModule,RouterModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
@@ -17,7 +17,7 @@ export class LoginComponent implements OnInit {
   constructor(private formbuilder: FormBuilder, private http: HttpClient, private router:Router) { }
   ngOnInit(): void {
     this.loginForm = this.formbuilder.group({
-      EmailAddress: [''],
+      EmailAddress:[''],
       Password: ['']
     });
   }
@@ -29,8 +29,12 @@ export class LoginComponent implements OnInit {
         return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password
       });
       if(user) {
-        localStorage.setItem("userId",user.id);
-        localStorage.setItem("userRole",user.Role);
+        // alert('Login successful');
+        localStorage.setItem("userId", user.id);
+        localStorage.setItem("userName", user.FullName);
+        localStorage.setItem("userEmail", user.EmailAddress);
+        // localStorage.setItem("userId",user.id);
+        // localStorage.setItem("userRole",user.Role);
         this.loginForm.reset();
         this.router.navigate(['home']);
       }else {
@@ -43,3 +47,4 @@ export class LoginComponent implements OnInit {
   }
 
 }
+
