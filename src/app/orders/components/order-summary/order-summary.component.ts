@@ -4,67 +4,138 @@ import { CartComponent } from '../cart/cart.component';
 import { CartService } from '../../services/cart.service';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-order-summary',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './order-summary.component.html',
   styleUrl: './order-summary.component.css'
 })
 export class OrderSummaryComponent {
+  private cartItemsUrl = 'http://localhost:3000/CartItems';
   private orderSummaryUrl = 'http://localhost:3000/orderSummary';
-  orderSummary: any;
+  private couponUrl = 'http://localhost:3000/coupons';
+
+  cartItems: any[] = [];
+  // orderSummary: any;
   itemCount: number = 0;
   totalItemsCost: number = 0;
   shippingCost: number = 100; // Example static shipping cost
   taxCollected: number = 0;
 
-  constructor( private router: Router, private http: HttpClient) {
+  couponCode: string = '';
+  couponMessage: string = '';
+  isCouponValid: boolean = false;
+  finalTotal: number =0;
+  subTotal:number =0 ;
+
+  constructor(private cartService: CartService, private router: Router, private http: HttpClient) {
   }
-  ngOnInit(): void {
+  ngOnInit(): void { 
     this.fetchOrderSummary();
   }
-  handlePlaceOrder() {
-    alert("Order placed")
-  }
+
   redirectToCart() {
     this.router.navigate(['/cart']);
   }
   fetchOrderSummary(): void {
-    this.http.get<any[]>(this.orderSummaryUrl).subscribe(
-      (data) => {
-        if (data.length > 0) {
-          this.orderSummary = data[data.length - 1]; // Ensure the latest order is assigned
-          this.calculateOrderDetails(); // Calculate details after fetching
+      const userId = localStorage.getItem('userId');
+  if (!userId) {
+    console.error('No user ID found in localStorage.');
+    return;
+  }
+
+  this.http.get<any[]>(`${this.cartItemsUrl}?userId=${userId}`).subscribe(
+    (data) => {
+      const userCart = data[0];
+      this.cartItems = userCart ? userCart.items : [];
+      this.calculateOrderDetails();
+    },
+    (error) => console.error('Error fetching order summary:', error)
+  );
+  }
+
+  calculateOrderDetails(): void {
+
+    if (this.cartItems.length > 0) {
+      this.itemCount = this.cartItems.reduce(
+        (total, item) => total + item.quantity,
+        0
+      );
+      this.totalItemsCost = this.cartItems.reduce(
+        (total, item) => total + item.quantity * item.price,
+        0
+      );
+
+      this.shippingCost = this.totalItemsCost > 500 ? 0 : 100;
+      this.taxCollected = (this.totalItemsCost + this.shippingCost) * 0.18;
+      this.finalTotal = this.totalItemsCost + this.shippingCost + this.taxCollected;
+      this.subTotal=this.finalTotal
+    }
+  }
+
+  applyCoupon(): void {
+    if (!this.couponCode) {
+      this.finalTotal = this.subTotal
+      this.couponMessage = 'Please enter a coupon code.';
+      this.isCouponValid = false;
+      return;
+    }
+
+    // Check the coupon code against the database
+    this.http.get<any[]>(this.couponUrl).subscribe(
+      (coupons) => {
+        const matchedCoupon = coupons.find(
+          (coupon) => coupon.code === this.couponCode
+        );
+
+        if (matchedCoupon) {
+          this.finalTotal = this.subTotal - (this.subTotal * matchedCoupon.discount) / 100;
+          this.couponMessage = `Coupon applied! You got a ${matchedCoupon.discount}% discount.`;
+          this.isCouponValid = true;
         } else {
-          console.error('No orders found in the order summary JSON.');
+          this.couponMessage = 'Invalid coupon code. Please try again.';
+          this.finalTotal = this.subTotal;
+          this.isCouponValid = false;
         }
       },
       (error) => {
-        console.error('Error fetching order summary:', error);
+        console.error('Error fetching coupons:', error);
       }
     );
   }
 
-  calculateOrderDetails(): void {
-    if (this.orderSummary && this.orderSummary.items) {
-      this.itemCount = this.orderSummary.items.reduce(
-        (total: number, item: any) => total + item.quantity,
-        0
-      );
-      this.totalItemsCost = this.orderSummary.items.reduce(
-        (total: number, item: any) => total + item.quantity * item.price,
-        0
-      );
-
-      if (this.totalItemsCost > 500) {
-        this.shippingCost = 0; // Free shipping
-      } else {
-        this.shippingCost = 100; // Static shipping cost
-      }
-      this.taxCollected = (this.totalItemsCost + this.shippingCost) * 0.18; // Example tax rate of 18%
+  handlePlaceOrder() {
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+      console.error('No user ID found in localStorage.');
+      return;
     }
+
+    const orderData = {
+      userId,
+      items: this.cartItems.map((item) => ({
+        menuId: item.id,
+        quantity: item.quantity,
+        price: item.price,
+      })),
+      total: this.finalTotal,
+      orderDate: new Date().toISOString().split('T')[0]
+    };
+
+    this.http.post(this.orderSummaryUrl, orderData).subscribe(
+      () => {
+        alert('Order placed successfully!');
+        this.cartService.clearCart();
+        this.router.navigate(['/order-summary']);
+      },
+      (error) => {
+        console.error('Error placing order:', error);
+      }
+    );
+    this.cartService.clearCart();
   }
 
 }
