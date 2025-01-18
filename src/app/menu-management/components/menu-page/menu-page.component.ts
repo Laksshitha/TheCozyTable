@@ -43,7 +43,7 @@ export class MenuPageComponent implements OnInit {
 
   // Navigate to Add Menu
   goToAddMenu(): void {
-    this.router.navigate(['/add-menu']);
+    this.router.navigate(['/menu-add']);
   }
 
   // Navigate to Menu List
