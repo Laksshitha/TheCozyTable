@@ -78,6 +78,7 @@ export class CartComponent implements OnInit, OnDestroy {
     // Save formatted order summary to order-summary.json
     this.cartService.saveOrderSummary(orderSummary).subscribe(() => {
       // Clear cart.json after saving the order summary
+
       this.cartService.clearCart().subscribe(() => {
         // Clear orderSummary.json
         this.cartService.clearOrderSummary().subscribe(() => {
@@ -86,6 +87,16 @@ export class CartComponent implements OnInit, OnDestroy {
           this.router.navigate(['/order-summary']);
         });
       });
+
+      // this.cartService.clearCart();
+      
+      this.cartService.clearCart();
+      //.subscribe(() => {
+        // Navigate to Order Summary page
+        this.router.navigate(['/order-summary']);
+     // });
+
+
     });
     this.redirectToPayment();
   }

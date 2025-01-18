@@ -11,6 +11,7 @@ import { SignupComponent } from './authentication/components/signup/signup.compo
 import { HomeComponent } from './authentication/components/home/home.component';
 import { ReservationFormComponent } from './reservations/components/reservation-form/reservation-form.component';
 import { ReservationListComponent } from './reservations/components/reservation-list/reservation-list.component';
+import { ProfileComponent } from './authentication/components/profile/profile.component';
 
 // Added and maintained by springbaord mentor
 export const routes: Routes = [
@@ -19,6 +20,7 @@ export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'signup', component: SignupComponent },
     { path: 'home', component: HomeComponent },
+    { path: 'profile', component: ProfileComponent },
     // Team 2
     { path: 'reservation-form', component: ReservationFormComponent },
     { path: 'reservation-list', component: ReservationListComponent },

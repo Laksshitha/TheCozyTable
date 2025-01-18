@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { User } from '../models/user.model';
+import { Feedback } from '../models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
@@ -8,28 +8,27 @@ import { catchError, map, switchMap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class UserService {
-  // sendReply(replyData: { userId: string; message: string; }) {
-  //   throw new Error('Method not implemented.');
-  // }
+ 
   
   private apiUrl = 'http://localhost:3000/users'; // Replace with your JSON server URL
+  private feedbackUrl = 'http://localhost:3000/feedback'; 
   userService: any;
-  // userList: {
-  //   showReplies: boolean; // Initialize showReplies state for each user
-  //   id: any; name: string; email: string; phone: string; password: string; address: string; feedback: string; rating: number; replies: any;
-  // }[];
+  
   errorMessage: string | undefined;
 
   constructor(private http: HttpClient) {}
 
   // Register a new user
-  registerUser(user: User): Observable<any> {
-    return this.http.post(this.apiUrl, user).pipe(
+  registerUser(user: Feedback): Observable<any> {
+    return this.http.post(this.feedbackUrl, user).pipe(
       catchError(error => {
         console.error('Error occurred while registering user:', error);
         return throwError(() => new Error('Registration failed. Please try again.'));
       })
     );
+  }
+  getFeedback(): Observable<Feedback[]> {
+    return this.http.get<Feedback[]>(this.feedbackUrl);
   }
 
   // Fetch all users
@@ -41,35 +40,34 @@ export class UserService {
       })
     );
   }
+  deleteFeedback(uId: string): Observable<void> {
+    return this.http.delete<void>(`${this.feedbackUrl}/${uId}`).pipe(
+      catchError((error) => {
+        console.error("Error occurred while deleting feedback:", error);
+        return throwError(() => new Error("Failed to delete the feedback."));
+      })
+    );
+  }
+  
+  updateFeedback(uId: string, feedback: Partial<Feedback>): Observable<Feedback> {
+    return this.http.patch<Feedback>(`${this.feedbackUrl}/${uId}`, feedback).pipe(
+      catchError((error) => {
+        console.error("Error occurred while updating feedback:", error);
+        return throwError(() => new Error("Failed to update feedback."));
+      })
+    );
+  }
  
 
-  // Delete a user by ID
-  deleteUser(userId: string): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/${userId}`).pipe(
-      catchError(error => {
-        console.error('Error occurred while deleting user:', error);
-        return throwError(() => new Error('Failed to delete the user.'));
-      })
-    );
-  }
-
-  // Update a user (Edit)
-  updateUser(userId: any, user: Partial<User>): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${userId}`, user).pipe(
-      catchError(error => {
-        console.error('Error occurred while updating user:', error);
-        return throwError(() => new Error('Failed to update user.'));
-      })
-    );
-  }
-  sendReply(userId: string, replyMessage: string): Observable<any> {
+  
+  sendReply(uId: string, replyMessage: string): Observable<any> {
     const reply = { message: replyMessage, timestamp: new Date().toLocaleString() };
   
     // Fetch user, update replies, and persist the change
-    return this.http.get<User>(`${this.apiUrl}/${userId}`).pipe(
-      switchMap((user) => {
-        const updatedReplies = [...(user.replies || []), reply];
-        return this.http.patch(`${this.apiUrl}/${userId}`, { replies: updatedReplies });
+    return this.http.get<Feedback>(`${this.feedbackUrl}/${uId}`).pipe(
+      switchMap((feedback) => {
+        const updatedReplies = [...(feedback.replies || []), reply];
+        return this.http.patch(`${this.feedbackUrl}/${uId}`, { replies: updatedReplies });
       }),
       catchError((error) => {
         console.error('Error sending reply:', error);
@@ -89,6 +87,8 @@ export class UserService {
     );
   }
   
+  
+ 
   
   
 
