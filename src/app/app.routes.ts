@@ -22,8 +22,9 @@ export const routes: Routes = [
     { path: 'home', component: HomeComponent },
     { path: 'profile', component: ProfileComponent },
     // Team 2
-    { path: 'reservation-form', component: ReservationFormComponent },
     { path: 'reservation-list', component: ReservationListComponent },
+    { path: 'edit/:id', component: ReservationFormComponent }, // For the edit form
+    { path: 'add', component: ReservationFormComponent }, // For adding a reservation
     // Team 3
     { path: 'menu', component: MenuPageComponent },
     { path: 'menu-add', component: AddMenuComponent },
