@@ -11,9 +11,7 @@ import { Reservation } from '../../models/reservation.model';
   imports: [CommonModule, FormsModule],
   templateUrl: './reservation-form.component.html',
   styleUrls: ['./reservation-form.component.css'],
-  
 })
- 
 export class ReservationFormComponent implements OnInit {
   reservation: Reservation = {
     name: '',
@@ -23,64 +21,143 @@ export class ReservationFormComponent implements OnInit {
     phone: '',
     requests: '',
     tableType: '',
-    guests: 1
+    guests: 1,
   };
   isEditMode = false;
+  maxTables: number = 100;
+  availableTables: number = 0;
+  reservations: Reservation[] = [];
 
   constructor(
     private reservationService: ReservationService,
     private router: Router,
     private route: ActivatedRoute
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
     if (id) {
       this.isEditMode = true;
-      this.reservationService.getReservation(id)
-        .subscribe(reservation => this.reservation = reservation);
+      this.reservationService
+        .getReservation(id)
+        .subscribe((reservation) => (this.reservation = reservation));
     }
+    const loggedInEmail = localStorage.getItem('email');
+    if (loggedInEmail) {
+      this.reservation.email = loggedInEmail;
+    }
+    this.loadReservations();
   }
 
-  // Name validation
+  loadReservations(): void {
+    this.reservationService.getReservations().subscribe((reservations) => {
+      this.reservations = reservations;
+      this.calculateAvailableTables();
+    });
+  }
+
+  calculateAvailableTables(): void {
+    const selectedDate = this.getFormattedDate(this.reservation.date);
+    const reservedTables = this.reservations
+      .filter((r) => r.date === selectedDate && r.id !== this.reservation.id)
+      .reduce((sum, r) => sum + r.guests, 0);
+
+    const currentReservationGuests = this.isEditMode
+      ? this.reservations.find((r) => r.id === this.reservation.id)?.guests || 0
+      : 0;
+
+    this.availableTables = this.maxTables - reservedTables + currentReservationGuests;
+  }
+
+  validateTables(): boolean {
+    const selectedDate = this.getFormattedDate(this.reservation.date);
+    const reservedTables = this.reservations
+      .filter((r) => r.date === selectedDate && r.id !== this.reservation.id)
+      .reduce((sum, r) => sum + r.guests, 0);
+
+    const currentReservationGuests = this.isEditMode
+      ? this.reservations.find((r) => r.id === this.reservation.id)?.guests || 0
+      : 0;
+
+    const totalTablesAfterUpdate =
+      reservedTables + this.reservation.guests - currentReservationGuests;
+
+    if (totalTablesAfterUpdate > this.maxTables) {
+      alert('😐 Oops! All tables are fully reserved for the selected date. Please try another day.');
+      return false;
+    }
+    return true;
+  }
+
   isNameValid(): boolean {
     return /^[A-Za-z ]+$/.test(this.reservation.name || '');
   }
 
-  // Email validation
   isEmailValid(): boolean {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(this.reservation.email || '');
   }
 
-  // Guests validation
-  isGuestsValid(): boolean {
-    return this.reservation.guests >= 2 && this.reservation.guests <= 20;
+  isDateValid(): boolean {
+    const today = new Date();
+    const selectedDate = new Date(this.reservation.date);
+    const maxDate = new Date();
+    maxDate.setDate(today.getDate() + 30);
+    return selectedDate >= today && selectedDate <= maxDate;
   }
 
-  // Form validity check
+  isTimeValid(): boolean {
+    const [hours, minutes] = this.reservation.time.split(':').map(Number);
+    return (
+      (hours >= 10 && hours < 22) ||
+      (hours === 22 && minutes === 0) ||
+      (hours === 10 && minutes === 0)
+    );
+  }
+
   isFormValid(): boolean {
-    return this.isNameValid() && this.isEmailValid() && this.isGuestsValid();
+    return (
+      this.isNameValid() &&
+      this.isEmailValid() &&
+      this.isDateValid() &&
+      this.isTimeValid() &&
+      this.reservation.guests >= 1 &&
+      this.reservation.guests <= 20
+    );
+  }
+
+  getFormattedDate(date: string): string {
+    return new Date(date).toISOString().split('T')[0];
   }
 
   onSubmit(): void {
-    if (!this.reservation.email.match(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/)) {
-      alert('Please enter a valid email address.');
+    if (!this.isFormValid()) {
+      alert('🙄 Please ensure all fields are correctly filled.');
       return;
     }
-  
-    // Proceed with form submission
+
+    if (!this.validateTables()) {
+      return;
+    }
+
     if (this.isEditMode) {
-      this.reservationService.updateReservation(this.reservation.id!, this.reservation)
-        .subscribe(() => this.router.navigate(['/']));
+      this.reservationService
+        .updateReservation(this.reservation.id!, this.reservation)
+        .subscribe(() => {
+          alert('🤩 Your reservation has been successfully updated.');
+          this.router.navigate(['/reservation-list']);
+        });
     } else {
-      this.reservationService.createReservation(this.reservation)
-        .subscribe(() => this.router.navigate(['/']));
+      this.reservationService
+        .createReservation(this.reservation)
+        .subscribe(() => {
+          alert('🎉Thank you! Your reservation has been successfully made.😊');
+          this.router.navigate(['/reservation-list']);
+        });
     }
   }
-  
 
   cancel(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/reservation-list']);
   }
 }

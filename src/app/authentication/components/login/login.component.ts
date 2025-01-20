@@ -22,24 +22,25 @@ export class LoginComponent implements OnInit {
     });
   }
   login() {
-    debugger;
-    this.http.get<any>("http://localhost:3000/users")
-    .subscribe(res => {
-      const user = res.find((a:any)=>{
-        return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password
-      });
-      if(user) {
-        localStorage.setItem("userId",user.id);
-        localStorage.setItem("userRole",user.Role);
-        this.loginForm.reset();
-        this.router.navigate(['home']);
-      }else {
-        alert('User not found!!');
+    this.http.get<any>("http://localhost:3000/users").subscribe(
+      (res) => {
+        const user = res.find((a: any) => {
+          return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password;
+        });
+        if (user) {
+          localStorage.setItem('email', user.EmailAddress);
+          localStorage.setItem('userRole', user.Role);
+          localStorage.setItem('userId', user.id); // Save User ID
+          this.loginForm.reset();
+          this.router.navigate(['reservation-list']);
+        } else {
+          alert('User not found!');
+        }
+      },
+      (err) => {
+        alert('Something went wrong');
       }
-    }, err=> {
-      alert('Something went wrong');
-    })
-
+    );
   }
-
+  
 }

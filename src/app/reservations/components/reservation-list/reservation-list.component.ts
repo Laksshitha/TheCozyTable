@@ -10,27 +10,58 @@ import { RouterLink } from '@angular/router';
   imports: [CommonModule, RouterLink],
   templateUrl: './reservation-list.component.html',
   styleUrls: ['./reservation-list.component.css'],
-  
 })
 export class ReservationListComponent implements OnInit {
-  reservations: Reservation[] = [];
+  reservations: Reservation[] = []; 
 
-  constructor(private reservationService: ReservationService) { }
+  email: string | null = null; // Logged-in user's email
+  userRole: string | null = null; // Logged-in user's role (Admin or Customer)
+  userId: string | null = null; // Logged-in user's ID
+
+  constructor(private reservationService: ReservationService) {}
 
   ngOnInit(): void {
-    this.loadReservations();
+    // Retrieve email, userRole, and userId from localStorage
+    this.email = localStorage.getItem('email');
+    this.userRole = localStorage.getItem('userRole');
+    this.userId = localStorage.getItem('userId');
+
+    // If email and userRole exist, load reservations
+    if (this.email && this.userRole) {
+      this.loadReservations();
+    } else {
+      alert('You are not logged in. Please log in to view reservations.');
+    }
   }
 
+  // Load reservations based on user role
   loadReservations(): void {
-    this.reservationService.getReservations()
-      .subscribe(reservations => this.reservations = reservations);
+    if (this.userRole === 'Admin') {
+      // Admin: Fetch all reservations
+      this.reservationService.getAllReservations().subscribe((reservations) => {
+        this.reservations = reservations;
+       
+      });
+    } else if (this.userRole === 'Customer') {
+      // Customer: Fetch reservations by email or userId
+      this.reservationService
+        .getReservationsByEmailOrUserId(this.email!, this.userId!)
+        .subscribe((reservations) => {
+          this.reservations = reservations;
+        });
+     
+    }
   }
+  
 
+
+  // Delete a reservation by its ID
   deleteReservation(id?: number): void {
     if (!id) return;
     if (confirm('Are you sure you want to delete this reservation?')) {
-      this.reservationService.deleteReservation(id)
-        .subscribe(() => this.loadReservations());
+      this.reservationService.deleteReservation(id).subscribe(() => {
+        this.loadReservations(); // Reload reservations after deletion
+      });
     }
   }
 }
