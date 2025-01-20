@@ -3,7 +3,8 @@ import { UserService } from "../../services/user.service";
 import { Router } from "@angular/router";
 import { FormsModule, NgForm } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { User } from "../../models/user.model";
+import { Feedback } from "../../models/user.model";
+import { ChangeDetectorRef } from "@angular/core";
 
 @Component({
   selector: "app-user-list",
@@ -13,59 +14,61 @@ import { User } from "../../models/user.model";
   styleUrls: ["./user-list.component.css"],
 })
 export class UserListComponent implements OnInit {
-  userList: User[] = [];
+  userList: Feedback[] = [];
   errorMessage: string = "";
-  editingIndex: number | null = null; // Index of the row being edited
-  editingUser: Partial<User> = {}; // Temporary object for editing
-  replyingUserId: any; // ID of the user being replied to
-  replyMessage: string = ""; // Message to send in reply
+  editingIndex: number | null = null;
+  editingUser: Partial<Feedback> = {};
+  loggedInUserId: string | null = "";
+  loggedInUserRole: string = "";
+  replyingUserId: any;
+  replyMessage: string = "";
 
-  // replyToUser(userId: string): void {
-  //   this.replyingUserId = userId; // Set the user ID being replied to
-  //   this.replyMessage = ""; // Reset the reply message
-  // }
-
-  constructor(private userService: UserService, private router: Router) {}
+  constructor(private userService: UserService, private router: Router, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-    this.fetchUsers();
+    this.loggedInUserId = localStorage.getItem("userId");
+    this.loggedInUserRole = localStorage.getItem("userRole") || '';
+    this.fetchFeedback();
   }
 
-  fetchUsers(): void {
-    this.userService.getUsers().subscribe({
-      next: (data: User[]) => {
-        this.userList = data;
+  fetchFeedback(): void {
+    this.userService.getFeedback().subscribe({
+      next: (data: Feedback[]) => {
+        if (this.loggedInUserRole === 'Admin') {
+          this.userList = data;
+        } else if (this.loggedInUserId) {
+          this.userList = data.filter(
+            (feedback) => feedback.uId === this.loggedInUserId
+          );
+        }
       },
-      error: (err: any) => {
-        this.errorMessage =
-          "Failed to load the user list. Please try again later.";
+      error: (err) => {
+        this.errorMessage = "Failed to load feedback data. Please try again later.";
         console.error(err);
       },
     });
   }
 
   navigateToRegistration(): void {
-    this.router.navigate(["/registration"]);
+    this.router.navigate(["/feedback"]);
   }
 
   startEdit(index: number): void {
     this.editingIndex = index;
-    // Create a copy of the selected user for editing
     this.editingUser = { ...this.userList[index] };
   }
 
-  saveEdit(userId: string): void {
+  saveEdit(uId: string): void {
     if (this.editingIndex !== null) {
-      this.userService.updateUser(userId, this.editingUser).subscribe({
-        next: (updatedUser: User) => {
-          this.userList[this.editingIndex!] = updatedUser; // Update the list with the new data
-          this.editingIndex = null; // Exit editing mode
-          this.editingUser = {}; // Reset the temporary object
+      this.userService.updateFeedback(uId, this.editingUser).subscribe({
+        next: (updatedUser: Feedback) => {
+          this.userList[this.editingIndex!] = updatedUser;
+          this.editingIndex = null;
+          this.editingUser = {};
           alert("Feedback updated successfully");
         },
         error: (err: any) => {
-          this.errorMessage =
-            "Failed to update the user. Please try again later.";
+          this.errorMessage = "Failed to update the feedback. Please try again later.";
           console.error(err);
         },
       });
@@ -73,41 +76,41 @@ export class UserListComponent implements OnInit {
   }
 
   cancelEdit(): void {
-    this.editingIndex = null; // Exit editing mode
-    this.editingUser = {}; // Reset the temporary object
+    this.editingIndex = null;
+    this.editingUser = {};
   }
 
-  deleteUser(userId: string): void {
-    const confirmDelete = confirm("Are you sure you want to delete this user?");
+  deleteUser(uId: string): void {
+    const confirmDelete = confirm("Are you sure you want to delete this feedback?");
     if (confirmDelete) {
-      this.userService.deleteUser(userId).subscribe({
+      this.userService.deleteFeedback(uId).subscribe({
         next: () => {
-          this.userList = this.userList.filter((user) => user.id !== userId);
-          alert("User deleted successfully!");
+          this.userList = this.userList.filter((user) => user.uId !== uId);
+          location.reload();
+          alert("Feedback deleted successfully!");
         },
         error: (err: any) => {
-          this.errorMessage =
-            "Failed to delete the user. Please try again later.";
+          this.errorMessage = "Failed to delete the feedback. Please try again later.";
           console.error(err);
         },
       });
     }
   }
-  replyToUser(userId: any): void {
-    this.replyingUserId = userId;
-    this.replyMessage = '';
+
+  replyToUser(uId: string): void {
+    this.replyingUserId = uId;
+    this.replyMessage = "";
   }
 
- 
-  sendReply(userId: any): void {
+  sendReply(uId: string): void {
     if (!this.replyMessage.trim()) {
-      this.errorMessage = 'Reply message cannot be empty.';
+      this.errorMessage = "Reply message cannot be empty.";
       return;
     }
-  
-    this.userService.sendReply(userId, this.replyMessage).subscribe({
+
+    this.userService.sendReply(uId, this.replyMessage).subscribe({
       next: () => {
-        const user = this.userList.find((u) => u.id === userId);
+        const user = this.userList.find((u) => u.uId === uId);
         if (user) {
           if (!user.replies) {
             user.replies = [];
@@ -117,32 +120,28 @@ export class UserListComponent implements OnInit {
             timestamp: new Date().toLocaleString(),
           });
         }
-        alert('Reply added successfully!');
+        alert("Reply added successfully!");
+        location.reload();
         this.cancelReply();
       },
       error: (err: any) => {
-        console.error('Error adding reply:', err);
-        this.errorMessage = 'Failed to add the reply. Please try again.';
+        console.error("Error adding reply:", err);
+        this.errorMessage = "Failed to add the reply. Please try again.";
       },
     });
   }
-  
-  
-  
 
   cancelReply(): void {
     this.replyingUserId = null;
-    this.replyMessage = '';
+    this.replyMessage = "";
   }
 
-  toggleShowReplies(userId: string): void {
-    const user = this.userList.find((u) => u.id === userId);
+  toggleShowReplies(uId: string): void {
+    const user = this.userList.find((u) => u.uId === uId);
     if (user) {
       user.showReplies = !user.showReplies;
     }
   }
-
- 
 
   getStars(rating: number): number[] {
     return Array(rating)

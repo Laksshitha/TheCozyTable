@@ -21,10 +21,10 @@ export class CartComponent implements OnInit, OnDestroy {
   cartItems: CartItem[] = [];
   total: number = 0;
 
-  constructor(@Inject(CartService) private cartService: CartService, private router: Router) {}
+  constructor(private cartService: CartService, private router: Router) {}
 
   redirectToPayment() {
-    this.router.navigate(['/order']);
+    this.router.navigate(['/order-summary']);
   }
 
   ngOnDestroy(): void {
@@ -33,17 +33,21 @@ export class CartComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.cartService.getCart().subscribe((cart) => {
-      this.cartItems = cart;
-      this.calculateTotal();
-    });
+    this.cartService.getCart().subscribe(
+      (cart) => {
+        console.log('Fetched cart:', cart); // Debug fetched cart data
+        this.cartItems = cart || []; // Ensure default empty array
+        this.calculateTotal();
+      },
+      (error) => console.error('Error fetching cart:', error)
+    );
   }
 
-  removeItem(id: number) {
+  removeItem(id: string) {
     this.cartService.removeFromCart(id);
   }
 
-  updateQuantity(id: number, quantity: number) {
+  updateQuantity(id: string, quantity: number) {
     if (quantity > 0) {
       this.cartService.updateQuantity(id, quantity);
     } else {
@@ -57,36 +61,9 @@ export class CartComponent implements OnInit, OnDestroy {
       0
     );
   }
-
-  getCurrentDate(): string {
-    const today = new Date();
-    return today.toISOString().split('T')[0];
-  }
   
 
   placeOrder() {
-    const orderSummary = {
-      items: this.cartItems.map((item) => ({
-        menuId: item.id,
-        quantity: item.quantity,
-        price: item.price,
-      })),
-      total: this.total,
-      orderDate: this.getCurrentDate(),
-    };
-
-    // Save formatted order summary to order-summary.json
-    this.cartService.saveOrderSummary(orderSummary).subscribe(() => {
-      // Clear cart.json after saving the order summary
-      // this.cartService.clearCart();
-      
-      this.cartService.clearCart();
-      //.subscribe(() => {
-        // Navigate to Order Summary page
-        this.router.navigate(['/order-summary']);
-     // });
-
-    });
     this.redirectToPayment();
   }
 }

@@ -14,9 +14,22 @@
           <p>Shipping and handling: <span>Rs {{ shippingCost }}</span></p>
           <p>Before tax: <span>Rs {{ totalItemsCost + shippingCost }}</span></p>
           <p>Tax Collected: <span>Rs {{ taxCollected  | number:'1.2-2' }}</span></p>
-          <hr />
-          <p class="total">Order Total: <span>Rs {{ (totalItemsCost + shippingCost + taxCollected) | number:'1.2-2' }}</span></p>
+          <div class="coupon-box">
+            <input
+              type="text"
+              id="coupon"
+              [(ngModel)]="couponCode"
+              placeholder="Enter coupon code"
+            />
+            <button (click)="applyCoupon()">Apply</button>
+          </div>
+          <p *ngIf="couponMessage" [ngClass]="{ success: isCouponValid, error: !isCouponValid }">
+            {{ couponMessage }}
+          </p>
         </div>
+          <hr />
+          <p class="total">Order Total: <span>Rs {{ finalTotal | number:'1.2-2' }}</span></p>
+        
         <p class="terms">
           By placing your order, you agree to our company 
           <a href="#">Privacy policy</a> and 

@@ -11,6 +11,9 @@ import { SignupComponent } from './authentication/components/signup/signup.compo
 import { HomeComponent } from './authentication/components/home/home.component';
 import { ReservationFormComponent } from './reservations/components/reservation-form/reservation-form.component';
 import { ReservationListComponent } from './reservations/components/reservation-list/reservation-list.component';
+import { ProfileComponent } from './authentication/components/profile/profile.component';
+import { AdminDashboardComponent } from './dashboard/components/admin-dashboard/admin-dashboard.component';
+import { CustomerDashboardComponent } from './dashboard/components/customer-dashboard/customer-dashboard.component';
 
 // Added and maintained by springbaord mentor
 export const routes: Routes = [
@@ -19,15 +22,23 @@ export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'signup', component: SignupComponent },
     { path: 'home', component: HomeComponent },
+    { path: 'profile', component: ProfileComponent },
     // Team 2
-    { path: 'reservation-form', component: ReservationFormComponent },
     { path: 'reservation-list', component: ReservationListComponent },
+<<<<<<< HEAD
     { path: 'edit/:id', component: ReservationFormComponent }, 
   { path: 'add', component: ReservationFormComponent }, 
+=======
+    { path: 'edit/:id', component: ReservationFormComponent }, // For the edit form
+    { path: 'add', component: ReservationFormComponent }, // For adding a reservation
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
     // Team 3
     { path: 'menu', component: MenuPageComponent },
     { path: 'menu-add', component: AddMenuComponent },
     { path: 'menu-list', component: MenuListComponent },
+    // Dashboard
+    { path: 'admin-dashboard', component: AdminDashboardComponent },
+    { path: 'customer-dashboard', component: CustomerDashboardComponent },
     // Team 4
     { path: 'cart', component: CartComponent },
     { path: 'order-summary', component: OrderSummaryComponent },

@@ -1,0 +1,132 @@
+
+<div class="body">
+  <div class="bubble" style="top: 20%; left: 15%; width: 50px; height: 50px;"></div>
+  <div class="bubble" style="top: 50%; left: 30%; width: 30px; height: 30px;"></div>
+  <div class="bubble" style="top: 80%; left: 70%; width: 40px; height: 40px;"></div>
+  <div class="bubble" style="top: 30%; left: 90%; width: 20px; height: 20px;"></div>
+  <div class="bubble" style="top: 70%; left: 10%; width: 60px; height: 60px;"></div>
+  <div class="bubble" style="top: 10%; left: 55%; width: 60px; height: 60px;"></div>
+  <div class="bubble" style="top: 40%; left: 40%; width: 30px; height: 30px;"></div>
+
+  <header class="admin-header" [class.shrink]="isHeaderShrunk">
+    <div class="nav-buttons">
+      <button (click)="goToMenuPage()">Menu Page</button>
+      <button (click)="goToFeedbacks()">Feedbacks</button>
+      <button routerLink="/admin">Orders</button>
+      <button (click)="goToUsers()">Customer Details</button>
+      <button routerLink="/admin">Settings</button>
+    </div>
+    <div class="admin-info">
+      <h1>Welcome Back, Admin!</h1>
+      <button class="owner-info" (click)="fetchAdminInfo()">
+        <img src="assets/images/owner-icon.png" alt="Owner Info" />
+      </button>
+      <div class="owner-info-box" *ngIf="boxVisible && adminInfo">
+        <p><strong>Name:</strong> {{ adminInfo.FullName }}</p>
+        <p><strong>Mobile:</strong> {{ adminInfo.MobileNumber }}</p>
+        <p><strong>Email:</strong> {{ adminInfo.EmailAddress }}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Income Graphs Section -->
+    <section class="income-graphs">
+      <h2>Income Overview</h2>
+      <div class="graph-container">
+
+<!-- Daily Income Graph -->
+<div class="graph">
+  <h4>Income Of The Day</h4>
+  <canvas id="dailyCanvas" style="width: 100%; height: 300px;"></canvas>
+  <div class="date-selector">
+    <label for="daily-date">Select Date:</label>
+    <input type="date" id="daily-date" (change)="onDailyDateChange($event)" />
+  </div>
+</div>
+
+<!-- Weekly Income Graph -->
+<div class="graph">
+  <h4>Income Of The Week</h4>
+  <canvas id="weeklyCanvas" style="width: 100%; height: 300px;"></canvas>
+  <div class="date-selector">
+    <label for="weekly-week">Select Week:</label>
+    <input type="week" id="weekly-week" (change)="onWeeklyWeekChange($event)" />
+  </div>
+</div>
+
+<!-- Monthly Income Graph -->
+<div class="graph">
+  <h4>Income Of The Month</h4>
+  <canvas id="monthlyCanvas" style="width: 100%; height: 300px;"></canvas>
+  <div class="date-selector">
+    <label for="monthly-month">Select Month:</label>
+    <input type="month" id="monthly-month" (change)="onMonthlyMonthChange($event)" />
+  </div>
+</div>
+
+<!-- Yearly Income Graph -->
+<div class="graph">
+  <h4>Income Of The Year</h4>
+  <canvas id="yearlyCanvas" style="width: 100%; height: 300px;"></canvas>
+  <div class="date-selector">
+    <label for="yearly-year">Select Year:</label>
+    <input type="number" id="yearly-year" min="2020" max="2100" (change)="onYearlyYearChange($event)" />
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- Bubble Graph Section -->
+    <section class="menu-sales">
+      <h2>Most Sold Menu Items</h2>
+      <div class="bubble-graph">
+        <h4>Bubble Graph</h4>
+        <canvas id="bubbleCanvas" style="width: 100%; max-width: 600px;"></canvas>
+        <div class="view-selector">
+          <button>Week</button>
+          <button>Month</button>
+        </div>
+      </div>
+
+      <!-- Table for Top-Selling Items -->
+      <div class="sales-table">
+        <h4>Top-Selling Items</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Menu ID</th>
+              <th>Menu Name</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of mostSoldItems">
+              <td>{{ item.menuId }}</td>
+              <td>{{ item.menuName }}</td>
+              <td>{{ item.quantity }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feedback-section">
+      <h2>Customer Feedbacks</h2>
+      <div class="feedback-graph">
+        <canvas id="feedbackCanvas" style="width: 100%; max-width: 600px;"></canvas>
+      </div>
+    </section>
+    
+  </div>
+   <!-- Footer Section -->
+   <footer class="admin-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+</div>

@@ -47,5 +47,8 @@ export class ReservationService {
   getReservations(): Observable<Reservation[]> {
     return this.http.get<Reservation[]>(this.apiUrl);
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
 }

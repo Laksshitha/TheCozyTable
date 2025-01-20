@@ -1,38 +1,63 @@
-import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import {FormGroup,FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import { Route, Router } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-signup',
- standalone: true,
-  imports: [FormsModule, CommonModule,ReactiveFormsModule],
+  standalone: true,
+  imports: [ReactiveFormsModule],
   templateUrl: './signup.component.html',
-  styleUrl: './signup.component.css'
+  styleUrls: ['./signup.component.css']
 })
 export class SignupComponent implements OnInit {
-  public signupForm!: FormGroup;
-  constructor(private formbuilder:FormBuilder, private http: HttpClient, private router: Router) { }
+  signupForm!: FormGroup;
 
-  ngOnInit():void {
-    this.signupForm = this.formbuilder.group({
-      FullName:[''],
-      MobileNumber:[''],
-      EmailAddress:[''],
-      Password:['']
+  constructor(
+    private formBuilder: FormBuilder,
+    private http: HttpClient,
+    private router: Router
+  ) { }
+
+  ngOnInit(): void {
+    this.signupForm = this.formBuilder.group({
+      FullName: ['', [Validators.required, Validators.pattern('^[A-Za-z ]+$')]],
+      MobileNumber: ['', [Validators.required, Validators.pattern('^\\d{10}$')]],
+      EmailAddress: ['', [Validators.required, Validators.email]],
+      Password: ['', Validators.required]
     });
   }
-  onSubmit(){
-    this.http.post('http://localhost:3000/users',this.signupForm.value)
-    .subscribe((res)=>{
-      alert('Signup Successfull');
-      this.signupForm.reset();
-      this.router.navigate(['login']);
-    }, err=>{
-      alert('Something went wrong');
-    });
 
+  // Getters for easy access in the template
+  get fullName() { return this.signupForm.get('FullName'); }
+  get mobileNumber() { return this.signupForm.get('MobileNumber'); }
+  get emailAddress() { return this.signupForm.get('EmailAddress'); }
+  get password() { return this.signupForm.get('Password'); }
+
+  // Form submission handling
+  onSubmit(): void {
+    if (this.signupForm.invalid) {
+      alert('Please fill all the fields correctly.');
+      return;
+    }
+
+    const userData = {
+      ...this.signupForm.value,
+      Role: 'Customer'
+    };
+
+    this.http.post('http://localhost:3000/users', userData)
+      .subscribe(
+        () => {
+          alert('Signup Successful!');
+          this.signupForm.reset();
+          this.router.navigate(['/login']);
+        },
+        () => alert('Something went wrong. Please try again.')
+      );
+  }
+
+  cancel(): void {
+    this.router.navigate(['/login']);
   }
 }
-

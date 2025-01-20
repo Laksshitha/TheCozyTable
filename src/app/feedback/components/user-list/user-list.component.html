@@ -1,17 +1,14 @@
 <div class="user-list-container">
-  <h2>User List</h2>
-  <button class="add-user-btn" (click)="navigateToRegistration()">Add Feedback</button>
+  <h2>{{ loggedInUserRole === 'Admin' ? 'Users Feedback' : 'Your Feedback' }}</h2>
+  <button *ngIf="loggedInUserRole !== 'Admin'" class="add-user-btn" (click)="navigateToRegistration()">Add Feedback</button>
 
-  <!-- Display error message -->
-  <div *ngIf="errorMessage" class="error-message">
-    {{ errorMessage }}
-  </div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
 
-  <!-- Display table or fallback message -->
   <ng-container *ngIf="userList.length; else noUsers">
     <table>
       <thead>
         <tr>
+          <th *ngIf="loggedInUserRole === 'Admin'">User ID</th>
           <th>Name</th>
           <th>Email</th>
           <th>Phone</th>
@@ -23,27 +20,14 @@
       </thead>
       <tbody>
         <tr *ngFor="let user of userList; let i = index">
-          <!-- Editable fields for the user -->
-          <td *ngIf="editingIndex !== i">{{ user.name }}</td>
-          <td *ngIf="editingIndex === i">
-            <input [(ngModel)]="editingUser.name" placeholder="Name" />
-          </td>
-
-          <td *ngIf="editingIndex !== i">{{ user.email }}</td>
-          <td *ngIf="editingIndex === i">
-            <input [(ngModel)]="editingUser.email" placeholder="Email" />
-          </td>
-
-          <td *ngIf="editingIndex !== i">{{ user.phone }}</td>
-          <td *ngIf="editingIndex === i">
-            <input [(ngModel)]="editingUser.phone" placeholder="Phone" />
-          </td>
-
+          <td *ngIf="loggedInUserRole === 'Admin'">{{ user.uId }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
           <td *ngIf="editingIndex !== i">{{ user.address }}</td>
           <td *ngIf="editingIndex === i">
             <input [(ngModel)]="editingUser.address" placeholder="Address" />
           </td>
-
           <td>
             <div class="rating">
               <span *ngIf="editingIndex !== i">
@@ -59,56 +43,55 @@
               />
             </div>
           </td>
-
           <td *ngIf="editingIndex !== i">{{ user.feedback || 'No feedback provided' }}</td>
           <td *ngIf="editingIndex === i">
             <textarea [(ngModel)]="editingUser.feedback" placeholder="Feedback"></textarea>
           </td>
-
           <td>
-            <!-- Edit and Save Buttons -->
-            <button *ngIf="editingIndex !== i" class="btn edit-btn" (click)="startEdit(i)">Edit</button>
-            <button *ngIf="editingIndex === i" class="btn save-btn" (click)="saveEdit(user.id)">Save</button>
-            <button *ngIf="editingIndex === i" class="btn cancel-btn" (click)="cancelEdit()">Cancel</button>
-            <button class="btn delete-btn" (click)="deleteUser(user.id)">Delete</button>
-
-            <!-- Reply functionality -->
-            <div>
-              <button class="btn reply-btn" (click)="replyToUser(user.id)">Reply</button>
-              <button class="btn show-replies-btn" (click)="toggleShowReplies(user.id)">
+            <ng-container *ngIf="loggedInUserRole !== 'Admin'">
+              <button *ngIf="editingIndex !== i" class="btn edit-btn" (click)="startEdit(i)">Edit</button>
+              <button *ngIf="editingIndex === i" class="btn save-btn" (click)="saveEdit(user.id)">Save</button>
+              <button *ngIf="editingIndex === i" class="btn cancel-btn" (click)="cancelEdit()">Cancel</button>
+              <button class="btn delete-btn" (click)="deleteUser(user.id)">Delete</button>
+              <button
+                class="btn show-replies-btn"
+                *ngIf="user.replies && user.replies.length > 0"
+                (click)="toggleShowReplies(user.uId)"
+              >
                 {{ user.showReplies ? 'Hide Replies' : 'Show Replies' }}
               </button>
-            </div>
-
-            <!-- Reply Input -->
-            <div *ngIf="replyingUserId === user.id" class="reply-container">
+            </ng-container>
+            <ng-container *ngIf="loggedInUserRole === 'Admin'">
+              <button class="btn reply-btn" (click)="replyToUser(user.uId)">Reply</button>
+              <button
+                class="btn show-replies-btn"
+                (click)="toggleShowReplies(user.uId)"
+              >
+                {{ user.showReplies ? 'Hide Replies' : 'Show Replies' }}
+              </button>
+            </ng-container>
+            <div *ngIf="replyingUserId === user.uId" class="reply-container">
               <textarea [(ngModel)]="replyMessage" placeholder="Enter your reply"></textarea>
               <div class="action-buttons">
                 <button class="btn send-reply-btn" (click)="sendReply(user.id)">Send</button>
                 <button class="btn cancel-reply-btn" (click)="cancelReply()">Cancel</button>
               </div>
             </div>
-
-            <!-- Display Replies -->
             <div *ngIf="user.showReplies" class="replies-section">
-              <p *ngFor="let reply of user.replies">
-                <strong>Reply:</strong> {{ reply.message }} <br />
-                <small>{{ reply.timestamp }}</small>
+              <p *ngIf="user.replies && user.replies.length > 0; else noReplies">
+                <strong>Reply:</strong> {{ user.replies[0].message }} <br />
+                <small>{{ user.replies[0].timestamp }}</small>
               </p>
+              <ng-template #noReplies>
+                <p>No replies yet.</p>
+              </ng-template>
             </div>
           </td>
         </tr>
       </tbody>
     </table>
   </ng-container>
-
-  <!-- Fallback message -->
   <ng-template #noUsers>
-    <p>No users found. Click "Add Feedback" to register a new user.</p>
-  </ng-template>
-
-  <!-- Loading indicator -->
-  <ng-template #loading>
-    <p>Loading users...</p>
+    <p>You have not submitted any feedback yet. Click "Add Feedback" to submit your feedback.</p>
   </ng-template>
 </div>
