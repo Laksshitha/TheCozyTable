@@ -22,7 +22,6 @@ export class LoginComponent implements OnInit {
     });
   }
   login() {
-<<<<<<< HEAD
     this.http.get<any>("http://localhost:3000/users").subscribe(
       (res) => {
         const user = res.find((a: any) => {
@@ -40,25 +39,6 @@ export class LoginComponent implements OnInit {
       },
       (err) => {
         alert('Something went wrong');
-=======
-    debugger;
-    this.http.get<any>("http://localhost:3000/users")
-    .subscribe(res => {
-      const user = res.find((a:any)=>{
-        return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password
-      });
-      if(user) {
-        // alert('Login successful');
-        localStorage.setItem("userId", user.id);
-        localStorage.setItem("userName", user.FullName);
-        localStorage.setItem("userEmail", user.EmailAddress);
-        // localStorage.setItem("userId",user.id);
-        // localStorage.setItem("userRole",user.Role);
-        this.loginForm.reset();
-        this.router.navigate(['home']);
-      }else {
-        alert('User not found!!');
->>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
       }
     );
   }

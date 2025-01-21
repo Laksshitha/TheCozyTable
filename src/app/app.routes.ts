@@ -25,13 +25,8 @@ export const routes: Routes = [
     { path: 'profile', component: ProfileComponent },
     // Team 2
     { path: 'reservation-list', component: ReservationListComponent },
-<<<<<<< HEAD
     { path: 'edit/:id', component: ReservationFormComponent }, 
-  { path: 'add', component: ReservationFormComponent }, 
-=======
-    { path: 'edit/:id', component: ReservationFormComponent }, // For the edit form
-    { path: 'add', component: ReservationFormComponent }, // For adding a reservation
->>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
+    { path: 'add', component: ReservationFormComponent }, 
     // Team 3
     { path: 'menu', component: MenuPageComponent },
     { path: 'menu-add', component: AddMenuComponent },
