@@ -4,8 +4,8 @@
       "id": "bf73",
       "FullName": "Admin",
       "MobileNumber": 8676545554,
-      "EmailAddress": "Admin@gmail.com",
-      "Password": "1234567890",
+      "EmailAddress": "Admin@test.com",
+      "Password": "admin@123",
       "Role": "Admin"
     },
     {
