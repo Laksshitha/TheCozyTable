@@ -8,7 +8,6 @@ import { ComponentFeedbackComponent } from './feedback/components/component-feed
 import { UserListComponent } from './feedback/components/user-list/user-list.component';
 import { LoginComponent } from './authentication/components/login/login.component';
 import { SignupComponent } from './authentication/components/signup/signup.component';
-import { HomeComponent } from './authentication/components/home/home.component';
 import { ReservationFormComponent } from './reservations/components/reservation-form/reservation-form.component';
 import { ReservationListComponent } from './reservations/components/reservation-list/reservation-list.component';
 import { ProfileComponent } from './authentication/components/profile/profile.component';
@@ -24,7 +23,6 @@ export const routes: Routes = [
     { path: 'signup', component: SignupComponent },
     { path: '', component: MasterComponent,
         children: [
-            { path: 'home', component: HomeComponent },
             { path: 'profile', component: ProfileComponent },
             // Team 2
             { path: 'reservation-list', component: ReservationListComponent },
