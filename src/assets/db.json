@@ -2,34 +2,11 @@
   "users": [
     {
       "id": "bf73",
-      "FullName": "ram",
+      "FullName": "Admin",
       "MobileNumber": 8676545554,
-      "EmailAddress": "ram@gmail.com",
-      "Password": "343434",
-      "Role": "Customer"
-    },
-    {
-      "id": "9510",
-      "FullName": "riya",
-      "MobileNumber": 45454545,
-      "EmailAddress": "riya@gmail.com",
-      "Password": "riya!11",
-      "Role": "Customer"
-    },
-    {
-      "id": "7cf0",
-      "FullName": "sam",
-      "MobileNumber": 456784385,
-      "EmailAddress": "sam@gmail.com",
-      "Password": "3030",
-      "Role": "Customer"
-    },
-    {
-      "id": "ff4d",
-      "FullName": "hera",
-      "MobileNumber": 9878756454,
-      "EmailAddress": "hera@gmail.com",
-      "Password": "hera@1212"
+      "EmailAddress": "Admin@gmail.com",
+      "Password": "1234567890",
+      "Role": "Admin"
     },
     {
       "id": "367f",
@@ -37,30 +14,6 @@
       "MobileNumber": 3467894556,
       "EmailAddress": "vimal@gmail.com",
       "Password": "2233",
-      "Role": "Customer"
-    },
-    {
-      "id": "7d6c",
-      "FullName": "luv",
-      "MobileNumber": 9888765543,
-      "EmailAddress": "luv2013@workspace.com",
-      "Password": "1212",
-      "Role": "Customer"
-    },
-    {
-      "id": "565f",
-      "FullName": "tony",
-      "MobileNumber": 6899787766,
-      "EmailAddress": "TonyStark11@gmail.com",
-      "Password": "6767",
-      "Role": "Customer"
-    },
-    {
-      "id": "bb81",
-      "FullName": "walter",
-      "MobileNumber": 2234567897,
-      "EmailAddress": "bb@gmail.com",
-      "Password": "bb",
       "Role": "Customer"
     },
     {
