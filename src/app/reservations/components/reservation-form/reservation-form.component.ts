@@ -145,22 +145,14 @@ export class ReservationFormComponent implements OnInit {
         .updateReservation(this.reservation.id!, this.reservation)
         .subscribe(() => {
           alert('🤩 Your reservation has been successfully updated.');
-<<<<<<< HEAD
           this.router.navigate(['/reservation-list']);
-=======
-          this.router.navigate(['/']);
->>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
         });
     } else {
       this.reservationService
         .createReservation(this.reservation)
         .subscribe(() => {
           alert('🎉Thank you! Your reservation has been successfully made.😊');
-<<<<<<< HEAD
           this.router.navigate(['/reservation-list']);
-=======
-          this.router.navigate(['/']);
->>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
         });
     }
   }
