@@ -22,7 +22,7 @@ export class ReservationListComponent implements OnInit {
 
   ngOnInit(): void {
     // Retrieve email, userRole, and userId from localStorage
-    this.email = localStorage.getItem('email');
+    this.email = localStorage.getItem('userEmail');
     this.userRole = localStorage.getItem('userRole');
     this.userId = localStorage.getItem('userId');
 

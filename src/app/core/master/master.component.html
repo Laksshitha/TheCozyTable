@@ -9,11 +9,21 @@
 
     <header class="admin-header" [class.shrink]="isHeaderShrunk">
         <div class="nav-buttons">
-            <button routerLink="/reservation">Table Booking</button>
+            @if(userRole == "Customer"){
+            <button routerLink="/admin-dashboard">Dashboard</button>
+            <button routerLink="/reservation-list">Table Booking</button>
             <button routerLink="/menu">Cuisine</button>
             <button routerLink="/cart">My Cart</button>
             <button routerLink="/order-summary">My Order</button>
-            <button routerLink="/feedback">Feedback</button>
+            <button routerLink="/feedback-list">Feedback</button>
+            }
+            @if(userRole == "Admin"){
+            <button routerLink="/customer-dashboard">Dashboard</button>
+            <button routerLink="/reservation-list">Table Booking</button>
+            <button routerLink="/menu-list">Cuisine</button>
+            <button routerLink="/order-summary">Order</button>
+            <button routerLink="/feedback-list">Feedback</button>
+            }
         </div>
 
         <div class="menu-container">

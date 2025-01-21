@@ -29,12 +29,12 @@ export class LoginComponent implements OnInit {
         });
         if (user) {
           debugger;
-          localStorage.setItem('UserEmail', user.EmailAddress);
-          localStorage.setItem('UserName', user.FullName);
+          localStorage.setItem('userEmail', user.EmailAddress);
+          localStorage.setItem('userName', user.FullName);
           localStorage.setItem('userRole', user.Role);
           localStorage.setItem('userId', user.id); // Save User ID
           this.loginForm.reset();
-          this.router.navigate(['reservation-list']);
+          this.router.navigate(['admin-dashboard']);
         } else {
           alert('User not found!');
         }

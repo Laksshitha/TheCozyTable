@@ -42,7 +42,7 @@ export class ReservationFormComponent implements OnInit {
         .getReservation(id)
         .subscribe((reservation) => (this.reservation = reservation));
     }
-    const loggedInEmail = localStorage.getItem('email');
+    const loggedInEmail = localStorage.getItem('userEmail');
     if (loggedInEmail) {
       this.reservation.email = loggedInEmail;
     }

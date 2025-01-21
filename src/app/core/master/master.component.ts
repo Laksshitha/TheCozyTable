@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, Inject, PLATFORM_ID  } from '@angular/core';
+import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-master',
   standalone: true,
-  imports: [RouterModule,CommonModule],
+  imports: [RouterModule, CommonModule],
   templateUrl: './master.component.html',
   styleUrl: './master.component.css'
 })
@@ -14,16 +14,21 @@ export class MasterComponent {
   isHeaderShrunk: boolean = false;
   userName: string | null = '';
   userEmail: string | null = '';
+  userRole: string | null = '';
   userInitials: string | null = '';
   showMenu: boolean = false;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: object,private router: Router) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: object, private router: Router) { }
 
   ngOnInit(): void {
-    debugger;
-    this.userName = localStorage.getItem('userName');
-    this.userEmail = localStorage.getItem('userEmail');
-    this.userInitials = this.getUserInitials(this.userName);
+    if (typeof window !== 'undefined' && window.localStorage !== null) {
+      this.userName = localStorage.getItem('userName');
+      this.userEmail = localStorage.getItem('userEmail');
+      this.userRole = localStorage.getItem('userRole');
+      this.userInitials = this.getUserInitials(this.userName);
+    } else {
+      console.warn('localStorage is not initialized or available.');
+    }
   }
 
   getUserInitials(name: string | null): string {

@@ -24,7 +24,7 @@ export const routes: Routes = [
     { path: 'signup', component: SignupComponent },
     { path: '', component: MasterComponent,
         children: [
-            { path: 'home-test', component: HomeComponent },
+            { path: 'home', component: HomeComponent },
             { path: 'profile', component: ProfileComponent },
             // Team 2
             { path: 'reservation-list', component: ReservationListComponent },
@@ -32,7 +32,7 @@ export const routes: Routes = [
             { path: 'add', component: ReservationFormComponent }, 
             // Team 3
             { path: 'menu', component: MenuPageComponent },
-            { path: 'menu-add', component: AddMenuComponent },
+            { path: 'menu-add', component: AddMenuComponent }, 
             { path: 'menu-list', component: MenuListComponent },
             // Dashboard
             { path: 'admin-dashboard', component: AdminDashboardComponent },
