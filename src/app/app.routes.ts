@@ -14,6 +14,7 @@ import { ReservationListComponent } from './reservations/components/reservation-
 import { ProfileComponent } from './authentication/components/profile/profile.component';
 import { AdminDashboardComponent } from './dashboard/components/admin-dashboard/admin-dashboard.component';
 import { CustomerDashboardComponent } from './dashboard/components/customer-dashboard/customer-dashboard.component';
+import { MasterComponent } from './core/master/master.component';
 
 // Added and maintained by springbaord mentor
 export const routes: Routes = [
@@ -21,23 +22,28 @@ export const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     { path: 'signup', component: SignupComponent },
-    { path: 'home', component: HomeComponent },
-    { path: 'profile', component: ProfileComponent },
-    // Team 2
-    { path: 'reservation-list', component: ReservationListComponent },
-    { path: 'edit/:id', component: ReservationFormComponent }, 
-    { path: 'add', component: ReservationFormComponent }, 
-    // Team 3
-    { path: 'menu', component: MenuPageComponent },
-    { path: 'menu-add', component: AddMenuComponent },
-    { path: 'menu-list', component: MenuListComponent },
-    // Dashboard
-    { path: 'admin-dashboard', component: AdminDashboardComponent },
-    { path: 'customer-dashboard', component: CustomerDashboardComponent },
-    // Team 4
-    { path: 'cart', component: CartComponent },
-    { path: 'order-summary', component: OrderSummaryComponent },
-    // Team 5
-    { path: 'feedback', component: ComponentFeedbackComponent },
-    { path: 'feedback-list', component: UserListComponent }
+    { path: '', component: MasterComponent,
+        children: [
+            { path: 'home-test', component: HomeComponent },
+            { path: 'profile', component: ProfileComponent },
+            // Team 2
+            { path: 'reservation-list', component: ReservationListComponent },
+            { path: 'edit/:id', component: ReservationFormComponent }, 
+            { path: 'add', component: ReservationFormComponent }, 
+            // Team 3
+            { path: 'menu', component: MenuPageComponent },
+            { path: 'menu-add', component: AddMenuComponent },
+            { path: 'menu-list', component: MenuListComponent },
+            // Dashboard
+            { path: 'admin-dashboard', component: AdminDashboardComponent },
+            { path: 'customer-dashboard', component: CustomerDashboardComponent },
+            // Team 4
+            { path: 'cart', component: CartComponent },
+            { path: 'order-summary', component: OrderSummaryComponent },
+            // Team 5
+            { path: 'feedback', component: ComponentFeedbackComponent },
+            { path: 'feedback-list', component: UserListComponent }     
+        ],
+      },
+   
 ];

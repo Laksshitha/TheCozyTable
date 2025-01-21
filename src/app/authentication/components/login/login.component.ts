@@ -28,7 +28,9 @@ export class LoginComponent implements OnInit {
           return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password;
         });
         if (user) {
-          localStorage.setItem('email', user.EmailAddress);
+          debugger;
+          localStorage.setItem('UserEmail', user.EmailAddress);
+          localStorage.setItem('UserName', user.FullName);
           localStorage.setItem('userRole', user.Role);
           localStorage.setItem('userId', user.id); // Save User ID
           this.loginForm.reset();

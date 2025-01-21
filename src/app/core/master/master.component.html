@@ -1,0 +1,66 @@
+<div class="body">
+    <div class="bubble" style="top: 20%; left: 15%; width: 50px; height: 50px;"></div>
+    <div class="bubble" style="top: 50%; left: 30%; width: 30px; height: 30px;"></div>
+    <div class="bubble" style="top: 80%; left: 70%; width: 40px; height: 40px;"></div>
+    <div class="bubble" style="top: 30%; left: 90%; width: 20px; height: 20px;"></div>
+    <div class="bubble" style="top: 70%; left: 10%; width: 60px; height: 60px;"></div>
+    <div class="bubble" style="top: 10%; left: 55%; width: 60px; height: 60px;"></div>
+    <div class="bubble" style="top: 40%; left: 40%; width: 30px; height: 30px;"></div>
+
+    <header class="admin-header" [class.shrink]="isHeaderShrunk">
+        <div class="nav-buttons">
+            <button routerLink="/reservation">Table Booking</button>
+            <button routerLink="/menu">Cuisine</button>
+            <button routerLink="/cart">My Cart</button>
+            <button routerLink="/order-summary">My Order</button>
+            <button routerLink="/feedback">Feedback</button>
+        </div>
+
+        <div class="menu-container">
+            <div class="circle" (click)="toggleMenu()">
+                {{ userInitials }}
+            </div>
+
+            <div class="menu" *ngIf="showMenu">
+                <p><strong>Name:</strong> {{ userName }}</p>
+                <p><strong>Email:</strong> {{ userEmail }}</p>
+                <button (click)="goToProfile()">Edit Profile</button>
+                <button (click)="logout()">Logout</button>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+        <!-- <div class="admin-info">
+        <h1>Welcome Back, Admin!</h1>
+        <button class="owner-info" (click)="fetchAdminInfo()">
+          <img src="assets/images/owner-icon.png" alt="Owner Info" />
+        </button>
+        <div class="owner-info-box" *ngIf="boxVisible && adminInfo">
+          <p><strong>Name:</strong> {{ adminInfo.FullName }}</p>
+          <p><strong>Mobile:</strong> {{ adminInfo.MobileNumber }}</p>
+          <p><strong>Email:</strong> {{ adminInfo.EmailAddress }}</p>
+        </div>
+      </div> -->
+    </header>
+
+
+    <router-outlet></router-outlet>
+
+
+
+    <!-- Footer Section -->
+    <footer class="admin-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+</div>
