@@ -12,11 +12,20 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./reservation-list.component.css'],
 })
 export class ReservationListComponent implements OnInit {
+<<<<<<< HEAD
+  reservations: Reservation[] = []; 
+
+  email: string | null = null; // Logged-in user's email
+  userRole: string | null = null; // Logged-in user's role (Admin or Customer)
+  userId: string | null = null; // Logged-in user's ID
+
+=======
   reservations: Reservation[] = []; // List of reservations
   email: string | null = null; // Logged-in user's email
   userRole: string | null = null; // Logged-in user's role (Admin or Customer)
   userId: string | null = null; // Logged-in user's ID
 
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
   constructor(private reservationService: ReservationService) {}
 
   ngOnInit(): void {
@@ -39,6 +48,10 @@ export class ReservationListComponent implements OnInit {
       // Admin: Fetch all reservations
       this.reservationService.getAllReservations().subscribe((reservations) => {
         this.reservations = reservations;
+<<<<<<< HEAD
+       
+=======
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
       });
     } else if (this.userRole === 'Customer') {
       // Customer: Fetch reservations by email or userId
@@ -47,9 +60,18 @@ export class ReservationListComponent implements OnInit {
         .subscribe((reservations) => {
           this.reservations = reservations;
         });
+<<<<<<< HEAD
+     
+=======
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
     }
   }
+  
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
   // Delete a reservation by its ID
   deleteReservation(id?: number): void {
     if (!id) return;

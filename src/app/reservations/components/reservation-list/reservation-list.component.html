@@ -4,6 +4,10 @@
   <table>
     <thead>
       <tr>
+<<<<<<< HEAD
+  
+=======
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
         <th>Name</th>
         <th>Email</th>
         <th>Phone</th>
@@ -17,6 +21,8 @@
     </thead>
     <tbody>
       <tr *ngFor="let reservation of reservations">
+<<<<<<< HEAD
+
         <td>{{ reservation.name }}</td>
         <td>{{ reservation.email }}</td>
         <td>{{ reservation.phone }}</td>
@@ -33,5 +39,23 @@
     </tbody>
   </table>
 
+=======
+        <td>{{ reservation.name }}</td>
+        <td>{{ reservation.email }}</td>
+        <td>{{ reservation.phone }}</td>
+        <td>{{ reservation.date }}</td>
+        <td>{{ reservation.time }}</td>
+        <td>{{ reservation.guests }}</td>
+        <td>{{ reservation.tableType }}</td>
+        <td>{{ reservation.requests }}</td>
+        <td>
+          <button [routerLink]="['/edit', reservation.id]" class="edit-button">Edit</button>
+          <button (click)="deleteReservation(reservation.id)" class="del-button">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
   <button [routerLink]="['/add']" class="btn-add">Add Reservation</button>
 </div>

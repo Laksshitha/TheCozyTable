@@ -8,4 +8,5 @@ export interface Reservation {
   tableType: string;
   requests?: string;
   guests: number;
+  
 }

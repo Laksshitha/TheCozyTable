@@ -35,58 +35,81 @@
   ],
   "reservations": [
     {
-      "id": "e00b",
-      "name": "dgjdh",
-      "numberOfPeople": 2,
-      "email": "kartik@gmail.com",
-      "phone": "1234567890",
-      "reservationDate": "2004-02-22",
-      "reservationTime": "17:02"
-    },
-    {
-      "id": "ad70",
-      "name": "niaaa",
-      "numberOfPeople": 5,
-      "email": "fhgfjik@gmail.com",
-      "phone": "123456789778",
-      "reservationDate": "2024-12-20",
-      "reservationTime": "23:08"
-    },
-    {
-      "id": "4f29",
-      "name": "abc",
-      "numberOfPeople": 1,
-      "email": "akjfse/ile;kenf",
-      "phone": "29428735469",
-      "reservationDate": "2024-12-21",
-      "reservationTime": "00:13"
-    },
-    {
-      "id": "ec52",
-      "name": "abc",
-      "numberOfPeople": 1,
-      "email": "akjfse/ile;kenf",
-      "phone": "29428735469",
-      "reservationDate": "2024-12-21",
-      "reservationTime": "00:13"
-    },
-    {
-      "id": "0571",
-      "name": "Prakhar Verma",
-      "numberOfPeople": 10,
-      "email": "niyazstudy08@gmail.com",
+      "id": "d0fb",
+      "name": "Sathya",
+      "email": "sam@gmail.com",
+      "date": "2025-01-21",
+      "time": "17:19",
       "phone": "76382904732",
-      "reservationDate": "2024-12-22",
-      "reservationTime": "14:44"
+      "requests": "",
+      "tableType": "Premium",
+      "guests": 20
     },
     {
-      "id": "7579",
-      "name": "Prakhar Verma",
-      "numberOfPeople": 10,
-      "email": "niyazstudy08@gmail.com",
+      "id": "a86d",
+      "name": "Riya",
+      "email": "riya@gmail.com",
+      "date": "2025-01-25",
+      "time": "19:34",
+      "phone": "672638712",
+      "requests": "",
+      "tableType": "Premium",
+      "guests": 2
+    },
+    {
+      "id": "7d22",
+      "name": "Sam",
+      "email": "sam@gmail.com",
+      "date": "2025-01-21",
+      "time": "10:10",
+      "phone": "789038832",
+      "requests": "",
+      "tableType": "Premium",
+      "guests": 20
+    },
+    {
+      "id": "3cb3",
+      "name": "Gayatri",
+      "email": "sam@gmail.com",
+      "date": "2025-01-21",
+      "time": "11:39",
       "phone": "76382904732",
-      "reservationDate": "2024-12-22",
-      "reservationTime": "14:44"
+      "requests": "",
+      "tableType": "Premium",
+      "guests": 20
+    },
+    {
+      "id": "9041",
+      "name": "Mansi",
+      "email": "sam@gmail.com",
+      "date": "2025-01-21",
+      "time": "18:34",
+      "phone": "7562038554",
+      "requests": "",
+      "tableType": "VIP",
+      "guests": 20
+    },
+    {
+      "id": "a514",
+      "name": "Kartik",
+      "email": "sam@gmail.com",
+      "date": "2025-01-21",
+      "time": "21:36",
+      "phone": "986500321",
+      "requests": "",
+      "tableType": "VIP",
+      "guests": 20
+    },
+    {
+      "id": "7e67",
+      "name": "Sathya",
+      "email": "sam@gmail.com",
+      "date": "2025-02-06",
+      "time": "22:00",
+      "phone": "76382904732",
+      "requests": "",
+      "tableType": "Economic",
+      "guests": 1
     }
   ],
   "menus": [
@@ -271,6 +294,62 @@
   ],
   "feedback": [
     {
+<<<<<<< HEAD
+      "id": "1",
+      "FullName": "John Doe",
+      "MobileNumber": 1234567890,
+      "EmailAddress": "xyz@email.com",
+      "Password": "123456",
+      "Role": "Admin"
+    },
+    {
+      "id": "3779",
+      "FullName": "rock",
+      "MobileNumber": 22222222222,
+      "EmailAddress": "xyz@gmail.com",
+      "Password": "22222",
+      "Role": "Customer"
+    },
+    {
+      "id": "44a9",
+      "FullName": "Sumit ",
+      "MobileNumber": 7878787878,
+      "EmailAddress": "sumit@gmail.com",
+      "Password": "121212",
+      "Role": "Customer"
+    },
+    {
+      "id": "bf73",
+      "FullName": "ram",
+      "MobileNumber": 8676545554,
+      "EmailAddress": "ram@gmail.com",
+      "Password": "343434",
+      "Role": "Customer"
+    },
+    {
+      "id": "9510",
+      "FullName": "riya",
+      "MobileNumber": 45454545,
+      "EmailAddress": "riya@gmail.com",
+      "Password": "riya!11",
+      "Role": "Customer"
+    },
+    {
+      "id": "7cf0",
+      "FullName": "sam",
+      "MobileNumber": 456784385,
+      "EmailAddress": "sam@gmail.com",
+      "Password": "3030",
+      "Role": "Customer"
+    },
+    {
+      "id": "fd94",
+      "FullName": "info",
+      "MobileNumber": 850678986,
+      "EmailAddress": "info@gmail.com",
+      "Password": "121212",
+      "Role": "Customer"
+=======
       "id": "2adf",
       "uId": "31",
       "name": "Wasil Khan",
@@ -390,6 +469,7 @@
       "feedback": "Good!!",
       "rating": 4,
       "uId": "9510"
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
     }
   ]
 }

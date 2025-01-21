@@ -2,12 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Reservation } from '../models/reservation.model';
+import { User } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReservationService {
   private apiUrl = 'http://localhost:3000/reservations';
+  private usersApiUrl = 'http://localhost:3000/users';  // Add the users API endpoint
 
   constructor(private http: HttpClient) { }
 
@@ -45,4 +47,8 @@ export class ReservationService {
   getReservations(): Observable<Reservation[]> {
     return this.http.get<Reservation[]>(this.apiUrl);
   }
+<<<<<<< HEAD
+
+=======
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
 }

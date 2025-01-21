@@ -22,6 +22,25 @@ export class LoginComponent implements OnInit {
     });
   }
   login() {
+<<<<<<< HEAD
+    this.http.get<any>("http://localhost:3000/users").subscribe(
+      (res) => {
+        const user = res.find((a: any) => {
+          return a.EmailAddress === this.loginForm.value.EmailAddress && a.Password === this.loginForm.value.Password;
+        });
+        if (user) {
+          localStorage.setItem('email', user.EmailAddress);
+          localStorage.setItem('userRole', user.Role);
+          localStorage.setItem('userId', user.id); // Save User ID
+          this.loginForm.reset();
+          this.router.navigate(['reservation-list']);
+        } else {
+          alert('User not found!');
+        }
+      },
+      (err) => {
+        alert('Something went wrong');
+=======
     debugger;
     this.http.get<any>("http://localhost:3000/users")
     .subscribe(res => {
@@ -39,12 +58,10 @@ export class LoginComponent implements OnInit {
         this.router.navigate(['home']);
       }else {
         alert('User not found!!');
+>>>>>>> 91ac55ac0064eab1530a2cbb0fef4552d2c69a73
       }
-    }, err=> {
-      alert('Something went wrong');
-    })
-
+    );
   }
-
+  
 }
 
