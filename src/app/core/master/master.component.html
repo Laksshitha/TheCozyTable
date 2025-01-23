@@ -64,13 +64,62 @@
 
 
 
-    <!-- Footer Section -->
-    <footer class="admin-footer">
+    <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2025 Your Company Name. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p>Phone: +1-234-567-890</p>
+            <p>Email: info&#64;thecozytable.com</p>
+            <p>Address: 123 Foodie Street, Gourmet City</p>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="http://localhost:4200/menu">Menu</a></li>
+              <li><a href="http://localhost:4200/reservation-list">Reservations</a></li>
+
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-media">
+              <a href="https://facebook.com" class="social-icon" target="_blank">📘</a>
+              <a href="https://twitter.com" class="social-icon" target="_blank">🐦</a>
+              <a href="https://instagram.com" class="social-icon" target="_blank">📷</a>
             </div>
+          </div>
+          <div class="footer-column">
+            <h3>Subscribe to Our Newsletter</h3>
+            <form class="newsletter-form" (ngSubmit)="onSubmit(newsletterForm)" #newsletterForm="ngForm">
+                <input 
+                  type="email" 
+                  name="email" 
+                  [(ngModel)]="newsletterEmail" 
+                  #email="ngModel" 
+                  placeholder="Enter your email" 
+                  required 
+                  email
+                  (input)="onInputChange()"
+                />
+                <button type="submit" [disabled]="!newsletterForm.valid">Subscribe</button>
+              
+                <!-- Error Message -->
+                <div *ngIf="email.invalid && email.touched" class="error-message">
+                  Please enter a valid email address.
+                </div>
+              
+                <!-- Success Message -->
+                <div *ngIf="isSubmitted" class="success-message">
+                  Thank you for subscribing! We'll keep you updated.
+                </div>
+              </form>
+          </div>
         </div>
-    </footer>
-</div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 The Cozy Table. All rights reserved.</p>
+        </div>
+      </footer>
+      
+        
+      </div>

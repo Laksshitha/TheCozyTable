@@ -2,11 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { FormsModule,NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-master',
   standalone: true,
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule,FormsModule, CommonModule],
   templateUrl: './master.component.html',
   styleUrl: './master.component.css'
 })
@@ -17,6 +18,9 @@ export class MasterComponent {
   userRole: string | null = '';
   userInitials: string | null = '';
   showMenu: boolean = false;
+  isNewsletterSubmitted: boolean = false; // Flag to track newsletter submission
+  newsletterEmail: string = ''; // Email for newsletter subscription
+  isSubmitted: boolean = false; 
 
   constructor(@Inject(PLATFORM_ID) private platformId: object, private router: Router) { }
 
@@ -57,4 +61,18 @@ export class MasterComponent {
     this.isHeaderShrunk = scrollPosition > 50;
   }
 
+  onSubmit(form: any): void {
+    if (form.valid) {
+      console.log('Form submitted successfully', form.value);
+      this.isSubmitted = true;  // Show success message
+      form.reset();  // Optionally reset the form after successful submission
+    } else {
+      this.isSubmitted = false;  // Hide success message if form is invalid
+    }
+  }
+
+  // Resets success message if user changes the input
+  onInputChange(): void {
+    this.isSubmitted = false;
+  }
 }
