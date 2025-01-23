@@ -8,7 +8,7 @@ import { User } from '../models/user.model';
 })
 export class UserService {
   private menusUrl = 'http://localhost:3000/menus'; // URL for menus
-  private cartItemsUrl = 'http://localhost:3000/cartItems'; // URL for cart-items
+  private cartItemsUrl = 'http://localhost:3000/CartItems'; // URL for cart-items
 
   constructor(private http: HttpClient) {}
 

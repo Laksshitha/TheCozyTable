@@ -2,7 +2,7 @@ import { Component, HostBinding, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user.service';
-
+import { CartService } from '../../../orders/services/cart.service';
 @Component({
   selector: 'app-menu-page',
   standalone: true,
@@ -15,7 +15,7 @@ export class MenuPageComponent implements OnInit {
   filteredMenuItems: any[] = []; // Menu items filtered based on search or category
   showAdminButtons: boolean = false; // Show admin buttons if the user is an admin
 
-  constructor(private router: Router, private userService: UserService) {}
+  constructor(private router: Router, private userService: UserService, private cartService : CartService) {}
 
   ngOnInit(): void {
     // Retrieve role from localStorage and check if it's admin
@@ -83,54 +83,57 @@ export class MenuPageComponent implements OnInit {
 
   // Add item to cart
   addToCart(item: any): void {
-    this.userService.getCartItems().subscribe(
-      (cartItems: any[]) => {
-        const existingItem = cartItems.find(
-          (cartItem) => cartItem.id === item.id
-        );
+    this.cartService.addToCart(item);
+    // const userId = localStorage.getItem('userId');
 
-        if (existingItem) {
-          // Item already exists, increase its quantity
-          existingItem.quantity += 1;
+    // this.userService.getCartItems().subscribe(
+    //   (cartItems: any[]) => {
+    //     const existingItem = cartItems.find(
+    //       (cartItem) => cartItem.id === item.id
+    //     );
 
-          this.userService.updateCartItem(existingItem).subscribe(
-            (response) => {
-              alert(
-                `The quantity of ${item.name} has been increased to ${existingItem.quantity}!`
-              );
-              console.log('Cart Item Updated:', response);
-            },
-            (error) => {
-              console.error('Error updating cart item:', error);
-              alert('Failed to update the item in the cart.');
-            }
-          );
-        } else {
-          // Item does not exist, add it to the cart
-          const cartItem = {
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            image: item.image,
-            quantity: 1, // Default quantity is 1
-          };
+    //     if (existingItem) {
+    //       // Item already exists, increase its quantity
+    //       existingItem.quantity += 1;
 
-          this.userService.addItemToCart(cartItem).subscribe(
-            (response) => {
-              alert(`${item.name} has been added to the cart!`);
-              console.log('Cart Item Added:', response);
-            },
-            (error) => {
-              console.error('Error adding to cart:', error);
-              alert('Failed to add the item to the cart.');
-            }
-          );
-        }
-      },
-      (error) => {
-        console.error('Error fetching cart items:', error);
-        alert('Failed to fetch cart items.');
-      }
-    );
+    //       this.userService.updateCartItem(existingItem).subscribe(
+    //         (response) => {
+    //           alert(
+    //             `The quantity of ${item.name} has been increased to ${existingItem.quantity}!`
+    //           );
+    //           console.log('Cart Item Updated:', response);
+    //         },
+    //         (error) => {
+    //           console.error('Error updating cart item:', error);
+    //           alert('Failed to update the item in the cart.');
+    //         }
+    //       );
+    //     } else {
+    //       // Item does not exist, add it to the cart
+    //       const cartItem = {
+    //         id: item.id,
+    //         name: item.name,
+    //         price: item.price,
+    //         image: item.image,
+    //         quantity: 1, // Default quantity is 1
+    //       };
+
+    //       this.userService.addItemToCart(cartItem).subscribe(
+    //         (response) => {
+    //           alert(`${item.name} has been added to the cart!`);
+    //           console.log('Cart Item Added:', response);
+    //         },
+    //         (error) => {
+    //           console.error('Error adding to cart:', error);
+    //           alert('Failed to add the item to the cart.');
+    //         }
+    //       );
+    //     }
+    //   },
+    //   (error) => {
+    //     console.error('Error fetching cart items:', error);
+    //     alert('Failed to fetch cart items.');
+    //   }
+    // );
   }
 }

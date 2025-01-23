@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './order-summary.component.css'
 })
 export class OrderSummaryComponent {
-  private cartItemsUrl = 'http://localhost:3000/CartItems';
+  private cartItemsUrl = 'http://localhost:3000/cartItems';
   private orderSummaryUrl = 'http://localhost:3000/orderSummary';
   private couponUrl = 'http://localhost:3000/coupons';
 
@@ -41,20 +41,13 @@ export class OrderSummaryComponent {
     this.router.navigate(['/cart']);
   }
   fetchOrderSummary(): void {
-      const userId = localStorage.getItem('userId');
-  if (!userId) {
-    console.error('No user ID found in localStorage.');
-    return;
-  }
-
-  this.http.get<any[]>(`${this.cartItemsUrl}?userId=${userId}`).subscribe(
-    (data) => {
-      const userCart = data[0];
-      this.cartItems = userCart ? userCart.items : [];
-      this.calculateOrderDetails();
-    },
-    (error) => console.error('Error fetching order summary:', error)
-  );
+    this.cartService.fetchOrderSummary().subscribe(
+      (items) => {
+        this.cartItems = items;
+        this.calculateOrderDetails(); // Perform additional operations on fetched data
+      },
+      (error) => console.error('Error fetching order summary:', error)
+    );
   }
 
   calculateOrderDetails(): void {
@@ -124,17 +117,7 @@ export class OrderSummaryComponent {
       total: this.finalTotal,
       orderDate: new Date().toISOString().split('T')[0]
     };
-
-    this.http.post(this.orderSummaryUrl, orderData).subscribe(
-      () => {
-        alert('Order placed successfully!');
-        this.cartService.clearCart();
-        this.router.navigate(['/order-summary']);
-      },
-      (error) => {
-        console.error('Error placing order:', error);
-      }
-    );
+    this.cartService.PlaceOrder(orderData);
     this.cartService.clearCart();
   }
 
